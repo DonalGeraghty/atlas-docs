@@ -1,34 +1,73 @@
 # Google Cloud infrastructure
 
-Reviewed 2026-12-11. The owner operates one personal Google Cloud project, with application services in europe-west1. Project identifiers and live configuration values are intentionally omitted.
+Reviewed 2026-12-11. This is the entry point for the cloud platform behind Nyx, Janus and Praxis. Application services run in europe-west1 (Belgium). The service account inventory and production configuration are owner-reported; source-confirmed workflow behavior is identified separately. Project IDs, credentials, personal identifiers and live sensitive configuration values are omitted.
 
-| Resource | Responsibility |
-| --- | --- |
-| Cloud Run: nyx | Static frontend, nginx, port 8080 |
-| Cloud Run: janus-api | Flask API, port 8080 |
-| Cloud Run: praxis-mcp | MCP HTTP endpoint, port 8080 |
-| Artifact Registry | Separate image repositories for application deployments |
-| Firestore | Account-owned persistent application data |
-| Cloud KMS | Encryption/decryption of stored provider credentials |
-| Secret Manager | Praxis runtime credentials |
-| Cloud Scheduler | Periodic Janus Web Push dispatch |
-| IAM / Workload Identity Federation | Runtime and deployment identity separation |
+## Infrastructure map
 
-The application workflows deploy built Docker images, not new infrastructure. Provision IAM, registries, secrets, KMS and Scheduler separately. Preserve the existing KMS keyring when changing service identities: old encrypted data depends on the key resource, not the name of the retired service account.
+```mermaid
+flowchart TD
+    G[GitHub Actions] -->|OIDC| W[Workload Identity Federation]
+    W -->|Short-lived credentials| D[github-deployer]
+    D --> R[Artifact Registry]
+    D --> C[Cloud Run revisions]
+    R --> C
+    C --> N[Nyx / frontend runtime]
+    C --> J[Janus / backend runtime]
+    C --> P[Praxis / MCP runtime]
+    B[Browser] --> N
+    B -->|REST / JWT| J
+    X[ChatGPT] -->|Auth0 OAuth| P
+    P -->|Scoped nutrition token| J
+    J --> F[(Firestore)]
+    J --> K[Cloud KMS]
+    J -->|Impersonation| S[Sheets reader]
+    S --> T[Google Sheets]
+    M[Secret Manager] --> P
+    Q[Cloud Scheduler] --> J
+    C -. Logs and metrics .-> L[Cloud Logging / Monitoring]
+```
 
-## Identity inventory (owner-reported)
+## Service catalogue
 
-| Identity | Intended access |
-| --- | --- |
-| github-deployer | GitHub federation; image push, deploy existing services, act as approved runtime identities |
-| janus-api | Firestore, scoped KMS use, impersonation of the Sheets reader |
-| minerva-sheets-reader | Viewer access to explicitly shared workbook; no broad project data role |
-| nyx-ui-runtime | Frontend runtime; no broad project data role |
-| praxis-mcp-runtime | Access only to its required Secret Manager secrets |
-| Default compute service account | Retained pending dependency and role audit |
+| Product | Role in the ecosystem | Evidence/status |
+| --- | --- | --- |
+| Cloud Run | Hosts three independently deployable containers; HTTPS, revisions and scaling | Workflow source; owner-reported deployments |
+| Artifact Registry | Stores Docker images tagged by commit SHA | Workflow source |
+| Cloud Firestore | Persistent account data, nutrition, habits, settings and finance rules | Janus source |
+| Cloud KMS | Encrypts/decrypts account-specific AI provider credentials | Janus source and workflow |
+| Secret Manager | Injects Praxis upstream credential and historical private-test credential | Owner-reported setup |
+| Cloud Scheduler | Triggers periodic Janus Web Push processing | Existing design; current job state unverified |
+| IAM | Service identities and resource-level authorization | Workflow and setup scripts; live grants unverified |
+| Workload Identity Federation / Security Token Service | Exchanges trusted GitHub OIDC identity for temporary Google credentials | Workflow source; owner-reported provider |
+| IAM Service Account Credentials API | Enables keyless Sheets reader impersonation | Setup script |
+| Google Sheets API | Reads approved finance workbook; no ledger writes | Janus source/setup script |
+| Firebase Admin SDK | Server-side initialization and Firestore access; not a separate database | Janus source |
+| Cloud Logging | Cloud Run request/container diagnostics; application logs | Platform capability; retention and exclusions unverified |
+| Cloud Monitoring | Cloud Run metrics and potential alerts | Platform capability; custom alert configuration unverified |
+| Service Usage | Enables required Google APIs during provisioning | Setup scripts |
+| Cloud Build | Used historically for source deployments/bootstrap; not the current image-build pipeline | Historical setup; current usage unverified |
 
-The owner reported six remaining accounts with no user-managed keys in the service-account inventory after deleting five legacy identities. This does not independently establish effective IAM permissions, managed service-agent state or absence of dependencies. Review the default compute Editor grant and scheduled jobs before further changes.
+Google Sheets is an external Google Workspace data source, not a second Cloud Firestore database. Auth0, GitHub Actions and AI providers are external services, not Google Cloud products. This catalogue is not a live list of every enabled API, billing resource or managed service agent.
 
-The shared deployer is a pragmatic consolidation, not strong repository-to-repository isolation: each authorized repository can potentially exercise its combined permissions. Consider separate deployer identities if the trust boundary changes.
+## Cloud Run services
 
-See [delivery](../deployments/ci-cd.md), [operations](../runbooks/operations.md). Source: deployment workflows in [Nyx](https://github.com/DonalGeraghty/nyx-ui/blob/main/.github/workflows/deploy-gcp.yml), [Janus](https://github.com/DonalGeraghty/janus-api/blob/main/.github/workflows/deploy.yml), [Praxis](https://github.com/DonalGeraghty/praxis-mcp/blob/main/.github/workflows/deploy.yml); live inventory is owner-reported.
+| Service | Container | Runtime identity | Deployment behavior |
+| --- | --- | --- | --- |
+| nyx | React/Vite static build served by nginx, port 8080 | nyx-ui-runtime | Deploy image and explicit runtime identity; startup/liveness /health probes |
+| janus-api | Python/Flask API, port 8080 | janus-api | Deploy image with application environment configuration and explicit identity; /health smoke test |
+| praxis-mcp | Python/FastMCP/Uvicorn, port 8080 | praxis-mcp-runtime | Update existing image only; preserve runtime configuration and invocation policy |
+
+Nyx and Janus workflows configure 512 MiB, 1 CPU and maximum 10 instances. Nyx explicitly sets minimum 0; Janus sets a 300-second timeout. Praxis initial owner-reported provisioning used 512 MiB, 1 CPU and 0–2 instances; current configuration must be checked in Cloud Run. These are configuration observations, not performance or availability guarantees.
+
+Nyx and Janus allow network-level public invocation; Janus protects account routes with application authentication. Praxis was intentionally made externally invokable for OAuth clients; its application-level gate must remain enabled. Public invocation does not mean public access to nutrition records.
+
+## Detailed references
+
+- [Service accounts and IAM](service-accounts.md): six identities, grants, trust boundaries and retirement.
+- [Firestore and database operations](firestore.md): physical paths, data lifecycle, indexes, backups and cost considerations.
+- [Cloud deployment and configuration](cloud-deployment.md): image repositories, federation, variables, secrets, revisions and verification.
+- [Cloud operations](cloud-operations.md): monitoring, billing, recovery and inventory checks.
+
+Shared reference: [CI/CD](../deployments/ci-cd.md), [authentication](../security/authentication.md), [data ownership](../architecture/data.md), [operations](../runbooks/operations.md).
+
+Sources: [Nyx workflow](https://github.com/DonalGeraghty/nyx-ui/blob/main/.github/workflows/deploy-gcp.yml), [Janus workflow](https://github.com/DonalGeraghty/janus-api/blob/main/.github/workflows/deploy.yml), [Praxis workflow](https://github.com/DonalGeraghty/praxis-mcp/blob/main/.github/workflows/deploy.yml), [Sheets provisioning](https://github.com/DonalGeraghty/janus-api/blob/main/scripts/setup_sheets_reader.py). Live inventory and historical setup are owner-reported.
