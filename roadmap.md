@@ -18,4 +18,28 @@ A small, evidence-driven backlog. Items below are proposed or unverified, not sh
 - Expand Praxis to other domains only after defining separate scopes, explicit data contracts, authorization tests and a clear user need.
 - Keep Atlas synchronized through focused updates when cross-project behavior changes; do not duplicate every code detail.
 
+## Planned portfolio and platform engineering work
+
+Status: planned, not implemented. Build infrastructure and SDET skills using Nyx, Janus and Praxis without unnecessarily complicating production.
+
+### Phase 1 — Terraform
+
+- [ ] Evaluate a dedicated infrastructure repository (proposed name: Olympus); Atlas remains the documentation hub.
+- [ ] Inventory existing Google Cloud resources and define reusable modules for Cloud Run, Firestore and indexes, Artifact Registry, IAM, service accounts, Workload Identity Federation, Secret Manager metadata, Cloud KMS, enabled APIs and monitoring as applicable.
+- [ ] Bootstrap a secured, versioned Google Cloud Storage remote state backend with restricted access and locking; keep secret payloads out of configuration and state.
+- [ ] Import existing resources incrementally; require reviewed plans with no unintended changes before applying. Protect Firestore and other critical resources from accidental deletion.
+- [ ] Add GitHub Actions for validation, security scanning, plan and manually approved apply using keyless federation and a dedicated least-privilege infrastructure identity.
+- [ ] Separate Cloud Run application image releases from infrastructure configuration ownership to prevent unintended rollbacks.
+- [ ] Add infrastructure regression tests and document drift detection, rollback, recovery and costs.
+
+### Phase 2 — Kubernetes
+
+- [ ] Retain Cloud Run as production; evaluate GKE, local kind or K3s on Raspberry Pi for isolated staging and experimentation.
+- [ ] Reuse compatible container images; isolate test data and credentials.
+- [ ] Introduce deployments, services, health probes, resource limits, autoscaling and network policies; evaluate Helm for reusable packaging.
+- [ ] Automate SDET scenarios for self-healing, failed deployments, rolling updates, rollback, scaling and access boundaries.
+- [ ] If GKE is selected, provision it with Terraform and review cost controls first.
+
+Hosting choice, repository creation and production migration are not approved implementation decisions. No production changes are required to begin the learning work.
+
 See [decisions](decisions/README.md) for accepted design choices and [operations](runbooks/operations.md) for verification.
