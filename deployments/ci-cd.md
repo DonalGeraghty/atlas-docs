@@ -23,7 +23,9 @@ Actual step ordering differs: Janus and Praxis build before cloud authentication
 | Janus | deploy.yml | Python import checks and unittest suite in deployment job, /health; separate finance-checks workflow |
 | Praxis | deploy.yml, test.yml | Python unittest, image build, ready revision check |
 
-Janus deploy.yml skips its deployment job on PRs; don't assume its complete unittest suite ran merely because a PR check passed. Inspect actual job results.
+Janus deploy.yml skips its deployment job on PRs; finance-checks.yml separately runs the full unittest discovery suite for PRs targeting main. Inspect actual job results and branch protection rather than assuming checks are mandatory.
+
+For the exact workflow stages, GitHub OIDC token exchange, IAM trust setup, Docker build/push commands and failure diagnostics, see [GitHub Actions delivery guide](github-actions.md).
 
 ## Configuration
 
