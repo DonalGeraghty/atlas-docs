@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-11 from source workflows. Live runtime configuration is not independently verified.
 
+For the GitHub-side workflow and the step-by-step OIDC/WIF exchange, see [GitHub Actions delivery guide](../deployments/github-actions.md).
+
 ## Image delivery
 
 | Repository | Artifact Registry repository / image | Cloud Run service |
