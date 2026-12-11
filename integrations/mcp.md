@@ -1,0 +1,45 @@
+# External AI / MCP integration
+
+Reviewed 2026-12-11. The owner reported successful live ChatGPT nutrition retrieval. The server supports three read-only tools; finance and habits are not exposed.
+
+```mermaid
+sequenceDiagram
+    participant U as Owner
+    participant N as Nyx
+    participant J as Janus
+    participant A as Auth0
+    participant C as ChatGPT
+    participant P as Praxis
+    U->>N: Generate nutrition token
+    N->>J: Authenticated token issuance
+    J-->>N: Raw token once
+    Note over P,J: Operator provisions token securely in Secret Manager
+    C->>A: OAuth authorization
+    A-->>C: Signed access token
+    C->>P: MCP tool call with access token
+    P->>P: Verify owner, client, scope and signature
+    P->>J: Scoped upstream bearer request
+    J-->>P: Recorded nutrition
+    P-->>C: Tool result
+```
+
+| MCP tool | Janus GET endpoint |
+| --- | --- |
+| get_today_nutrition | /api/v1/external-llm/nutrition/today |
+| get_daily_nutrition(date) | /api/v1/external-llm/nutrition/daily?date=YYYY-MM-DD |
+| get_nutrition_history(start,end) | /api/v1/external-llm/nutrition/history?start=YYYY-MM-DD&end=YYYY-MM-DD |
+
+Calendar dates use Europe/Dublin; maximum history 31 inclusive days. Daily responses contain date, timezone, entry_count, data_status, totals and recorded items; history omits individual entries. More than 500 entries on a day returns an error rather than truncated totals. No raw source messages, write operations or provider calls. No_entries means no recorded entries.
+
+## Setup reference
+
+1. Deploy Janus external nutrition endpoints; generate token in Nyx Account. Store it in Secret Manager and attach access to the Praxis runtime identity.
+2. Configure Auth0 custom API with RS256, resource identifier equal to exact HTTPS MCP URL including /mcp, nutrition:read permission, resource parameter compatibility, and a predefined user-delegated OAuth client. Restrict access to the owner; do not allow public signup for this design.
+3. Configure authorization-code flow with S256 PKCE, authorized callback URLs from the actual client, and token endpoint client authentication matching that client.
+4. Configure Praxis variables PRAXIS_AUTH_MODE=oauth, PRAXIS_OAUTH_ISSUER (trailing slash), PRAXIS_OAUTH_RESOURCE, PRAXIS_OAUTH_SUBJECT and PRAXIS_OAUTH_CLIENT_ID. Keep actual values outside this repository.
+5. Verify private service, public OAuth metadata, rejection of missing/wrong tokens and the legacy bearer token. Only then permit external Cloud Run invocation with application OAuth gate intact.
+6. Connect the ChatGPT custom MCP integration using OAuth and exact resource URL; authorize the owner, test all three tools.
+
+See [authentication](../security/authentication.md) and [operational troubleshooting](../runbooks/operations.md).
+
+Sources: [Praxis server](https://github.com/DonalGeraghty/praxis-mcp/blob/main/server.py), [OAuth gate](https://github.com/DonalGeraghty/praxis-mcp/blob/main/oauth_gate.py), [Janus route](https://github.com/DonalGeraghty/janus-api/blob/main/routes/external_llm_nutrition.py), [OAuth implementation PR](https://github.com/DonalGeraghty/praxis-mcp/pull/3).

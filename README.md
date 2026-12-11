@@ -72,24 +72,24 @@ Finance and habit tools for external MCP clients are potential extensions, not c
 - Treat deployment workflows as delivery mechanisms, not unrestricted infrastructure administrators.
 - Verify authentication failures, deployment success and core user flows after infrastructure changes.
 
-A December 2026 migration introduced keyless deployments for Nyx, Janus and Praxis. Legacy service accounts were subsequently removed according to the owner's console inventory. Full post-removal regression evidence and current IAM permissions remain to be verified. Some application README deployment instructions describe older configurations; inspect the current workflow and live cloud configuration before operating production.
+A December 2026 migration introduced keyless deployments for Nyx, Janus and Praxis. Legacy service accounts were subsequently removed according to the owner's console inventory. Full post-removal regression evidence and current IAM permissions remain to be verified. All three main-branch deployment workflows now use federation without a persistent-key fallback. Some application README instructions still describe older configurations; inspect the actual workflow and live cloud configuration before operating production.
 
-## Documentation roadmap
+## Documentation index
 
-Atlas starts with this overview. The following sections are intended to grow as the ecosystem evolves.
-
-| Section | Planned coverage |
+| Section | Reference |
 | --- | --- |
-| Architecture | System boundaries, diagrams, request flows, data ownership |
-| Applications | Nyx, Janus, Praxis and future services |
-| Infrastructure | Cloud Run, IAM, Firestore, Artifact Registry, deployment identities |
-| Security | Authentication, authorization, secret handling, key rotation |
-| Technology | Frameworks, dependencies, APIs and development standards |
-| Deployments | CI/CD, environments, configuration, rollback |
-| Integrations | AI providers, MCP, Google Sheets and future connectors |
-| Runbooks | Troubleshooting, recovery and operational checklists |
-| Decisions | Architectural decision records and trade-offs |
-| Events | Dated cross-project changes and migration notes |
+| Architecture | [System architecture](architecture/system.md) · [Data ownership and storage](architecture/data.md) |
+| Applications | [Nyx](applications/nyx.md) · [Janus](applications/janus.md) · [Praxis](applications/praxis.md) |
+| Infrastructure | [Google Cloud and service identities](infrastructure/google-cloud.md) |
+| Security | [Authentication and credential boundaries](security/authentication.md) |
+| Technology | [Full-stack inventory](technology/stack.md) |
+| Deployments | [CI/CD and release flow](deployments/ci-cd.md) |
+| Integrations | [MCP and Auth0 setup](integrations/mcp.md) · [Finance and AI](integrations/finance.md) |
+| Operations | [Troubleshooting, verification and recovery](runbooks/operations.md) |
+| Decisions | [Architecture decision records](decisions/README.md) |
+| Events | [December 2026 changes](events/2026-12.md) |
+| Planning | [Roadmap and open verification tasks](roadmap.md) |
+| AI-assisted development | [Agent instructions](AGENTS.md) |
 
 ## Working with Atlas
 
@@ -107,4 +107,4 @@ Atlas is a living technical reference, not a deployment target. This public over
 - [Janus documentation](https://github.com/DonalGeraghty/janus-api/blob/main/README.md)
 - [Praxis documentation](https://github.com/DonalGeraghty/praxis-mcp/blob/main/README.md)
 
-Initial overview: December 2026.
+Last reviewed: 2026-12-11.
