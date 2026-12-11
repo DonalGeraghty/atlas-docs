@@ -83,7 +83,7 @@ A December 2026 migration introduced keyless deployments for Nyx, Janus and Prax
 | Google Cloud | [Service catalogue and architecture](infrastructure/google-cloud.md) · [Service accounts and IAM](infrastructure/service-accounts.md) · [Firestore](infrastructure/firestore.md) · [Cloud deployment](infrastructure/cloud-deployment.md) · [Cloud operations and costs](infrastructure/cloud-operations.md) |
 | Security | [Authentication and credential boundaries](security/authentication.md) |
 | Technology | [Full-stack inventory](technology/stack.md) |
-| Deployments | [CI/CD and release flow](deployments/ci-cd.md) |
+| Deployments | [CI/CD and release flow](deployments/ci-cd.md) · [GitHub Actions, Docker and federated authentication](deployments/github-actions.md) |
 | Integrations | [MCP and Auth0 setup](integrations/mcp.md) · [Finance and AI](integrations/finance.md) |
 | Operations | [Troubleshooting, verification and recovery](runbooks/operations.md) |
 | Decisions | [Architecture decision records](decisions/README.md) |
