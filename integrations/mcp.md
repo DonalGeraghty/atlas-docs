@@ -44,6 +44,8 @@ Fitness AI Connector is an independent external dependency connected directly to
 
 ## Setup reference
 
+For the purpose of each setting, reconstruction steps and common errors, see [Auth0 and Praxis configuration explained](auth0-setup.md).
+
 1. Deploy Janus external nutrition endpoints; generate token in Nyx Account. Store it in Secret Manager and attach access to the Praxis runtime identity.
 2. Configure Auth0 custom API with RS256, resource identifier equal to exact HTTPS MCP URL including /mcp, nutrition:read permission, resource parameter compatibility, and a predefined user-delegated OAuth client. Restrict access to the owner; do not allow public signup for this design.
 3. Configure authorization-code flow with S256 PKCE, authorized callback URLs from the actual client, and token endpoint client authentication matching that client.
