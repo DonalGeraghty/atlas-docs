@@ -31,6 +31,17 @@ sequenceDiagram
 
 Calendar dates use Europe/Dublin; maximum history 31 inclusive days. Daily responses contain date, timezone, entry_count, data_status, totals and recorded items; history omits individual entries. More than 500 entries on a day returns an error rather than truncated totals. No raw source messages, write operations or provider calls. No_entries means no recorded entries.
 
+## ChatGPT connectors
+
+Reviewed 2026-12-12; subscription and usage are owner-reported.
+
+| Connector | Purpose | Ownership | Cost |
+| --- | --- | --- | --- |
+| [Praxis Connect](../applications/praxis.md) | Retrieve recorded nutrition from Nyx through Janus | Self-developed | No separate connector subscription |
+| Fitness AI Connector | Retrieve Garmin activity, workouts and fitness data | Third-party | Paid recurring subscription |
+
+Fitness AI Connector is an independent external dependency connected directly to ChatGPT, not part of the self-hosted application infrastructure. It does not extend the Praxis nutrition API. Subscription billing details are maintained privately.
+
 ## Setup reference
 
 1. Deploy Janus external nutrition endpoints; generate token in Nyx Account. Store it in Secret Manager and attach access to the Praxis runtime identity.
