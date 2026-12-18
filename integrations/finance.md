@@ -1,6 +1,6 @@
 # Finance and AI integration
 
-Reviewed 2026-12-11. This captures the durable behavior from Janus's detailed pre-trim documentation; verify current source for changes.
+Reviewed 2026-12-18. The ledger-only reporting contract is approved and proposed in application changes; verify merge/deployment before assuming it is live.
 
 ## Read-only workbook access
 
@@ -10,9 +10,13 @@ Administrator setup lives in scripts/setup_sheets_reader.py and scripts/approve_
 
 ## Reports and accounting
 
-Sync imports combined data A:Q, validates headers and native cell values, and publishes one in-memory snapshot atomically. Finance values use Decimal and EUR strings; periods use Dublin calendar months. Each read is pinned to one snapshot and rule version. Failed sync retains the last valid snapshot where available; after restart sync_required is explicit.
+Sync imports combined data A:Q, validates headers and native cell values, and publishes one in-memory snapshot atomically. Finance values use Decimal and EUR strings; periods use Dublin calendar months. Each read is pinned to one snapshot; legacy rule version metadata is fixed at zero. Failed sync retains the last valid snapshot where available; after restart sync_required is explicit.
 
-Rules are validated data, not executable code. Priorities are deterministic; independent effects include accounting classification, category override and review flag. Duplicates/failed/reverted rows are excluded by code. Transfers and savings are not cash flow; principal is reported separately. Fees must not be subtracted twice. Sinking-fund recognition is stateful; unknown opening balance is provisional. Missing months and unknown values are never silently zeroed.
+The entry/reconciliation assistants (Dot and Finance Project) apply the user's rules before writing to the workbook. Janus performs no runtime reclassification, categorisation, note-based inference or sinking-fund allocation. It validates structural integrity and sums recorded signed amounts for Income, Expense and Refund rows marked YES; Transfer is always excluded from budget. A synthetic -€100 game purchase and +€50 refund in Games totals -€50. Nyx presents that category net in its waterfall drilldown.
+
+A sinking-fund contribution is recorded as Expense/YES, its receiving leg as Transfer/NO and the previously funded bill as Expense/NO; any unfunded amount is recorded separately as Expense/YES. Releases of unused previously recognised funds are Refund/YES. Physical balances remain assets in the dated snapshot, not inferred from budget rows. Invalid fields and conflicting IDs are held for review; month-only records are included provisionally. Missing months and unknown values are never silently zeroed.
+
+The original rules sheet, CSV and Janus Firestore rule history are retained. Historical rule management/dry-run endpoints are compatibility tools, not reporting inputs. Nyx removes the Rules tab. No ledger rewrite, cloud deletion or automatic deployment is part of this design change.
 
 ## AI provider access
 

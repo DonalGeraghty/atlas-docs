@@ -15,8 +15,8 @@ All paths below are illustrative and relative to the account document users/{ema
 | private/{provider} | Encrypted provider credentials |
 | private/finance | Finance credential/connection metadata, including compatibility with older connections |
 | finance_settings/{document} | Workbook approval and rule-set metadata |
-| finance_rules/{rule_id} | Validated accounting rules |
-| finance_rule_history/{version} | Version history |
+| finance_rules/{rule_id} | Legacy validated accounting rules (retained for export/dry-run only) |
+| finance_rule_history/{version} | Legacy rule version history; not used by ledger reports |
 | push_subscriptions/{subscription_id} | Browser notification subscriptions |
 
 Historical cleanup paths may still exist in code and are not active features. The legacy Aether state path was replaced by habits/state; do not recreate it or assume old check-ins were cleared.

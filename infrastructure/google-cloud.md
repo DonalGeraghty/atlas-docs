@@ -33,7 +33,7 @@ flowchart TD
 | --- | --- | --- |
 | Cloud Run | Hosts three independently deployable containers; HTTPS, revisions and scaling | Workflow source; owner-reported deployments |
 | Artifact Registry | Stores Docker images tagged by commit SHA | Workflow source |
-| Cloud Firestore | Persistent account data, nutrition, habits, settings and finance rules | Janus source |
+| Cloud Firestore | Persistent account data, nutrition, habits, settings and legacy finance rule history | Janus source |
 | Cloud KMS | Encrypts/decrypts account-specific AI provider credentials | Janus source and workflow |
 | Secret Manager | Injects Praxis upstream credential and historical private-test credential | Owner-reported setup |
 | Cloud Scheduler | Triggers periodic Janus Web Push processing | Existing design; current job state unverified |

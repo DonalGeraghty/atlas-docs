@@ -9,7 +9,8 @@ Reviewed 2026-12-11. Logical paths use placeholders, not actual account identifi
 | Habit definitions, labels, timezone | Janus | users/{email}/habits/state |
 | Habit check-ins | Janus | users/{email}/habit_checkins/{habit_id}_{date} |
 | Finance source transactions | User's approved workbook | Google Sheets |
-| Finance rules and connection metadata | Janus | Account-owned Firestore data |
+| Finance entry/reconciliation rules | User-owned operating policy | Google Drive rules sheet and CSV |
+| Finance connection metadata and legacy rule history | Janus | Account-owned Firestore data (history not used by reports) |
 | Finance derived reports | Janus calculations | In-memory, per-account snapshot |
 | AI provider credentials | Janus | KMS-encrypted account-owned records |
 | External nutrition credential | Janus | Hash on account document |

@@ -56,7 +56,7 @@ Nyx is the user-facing interface. Janus owns application data and enforces accou
 
 - **Nutrition:** meal analysis, reviewed logging, calorie and protein totals, history, charts and export.
 - **Habits:** habit management, check-ins, streaks and calendars.
-- **Finance:** read-only workbook import, transaction ledger, deterministic accounting rules, cash-flow analysis and AI-assisted questions. Google Sheets remains the authoritative source.
+- **Finance:** read-only workbook import, transaction ledger, deterministic sums of recorded ledger classifications, cash-flow analysis and AI-assisted questions. Google Sheets remains the authoritative source.
 - **External AI access:** Praxis currently exposes nutrition tools only: today's nutrition, a selected day's entries and bounded daily history. Missing records do not imply fasting.
 - **Account management:** shared authentication, account settings and encrypted per-user AI credentials.
 

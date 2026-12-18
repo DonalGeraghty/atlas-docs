@@ -24,7 +24,7 @@ Nyx is a static React application, served by nginx. Its browser-side code sends 
 | Component | Owns | Does not own |
 | --- | --- | --- |
 | Nyx | UI, session handling, input review, charts | Database credentials, provider secrets, accounting authority |
-| Janus | Account identity, validation, storage, totals, rules, provider calls | Authoritative finance workbook, MCP OAuth |
+| Janus | Account identity, validation, storage, totals, provider calls | Authoritative finance workbook, MCP OAuth |
 | Praxis | MCP tools and external client authorization | Normal account sessions, data storage, mutation |
 | Auth0 | External OAuth identity and signed access tokens | Janus account data |
 | Atlas | Cross-project documentation | Application runtime or deployment |
@@ -33,7 +33,7 @@ Nyx is a static React application, served by nginx. Its browser-side code sends 
 
 1. Nutrition: user submits meal for analysis, reviews estimates, explicitly logs entry; Janus persists account-owned records. Praxis reads only existing records.
 2. Habits: Nyx changes schedules/check-ins through Janus; transactional state and dated records are separate.
-3. Finance: Janus imports an approved workbook through an impersonated read-only identity, validates rows, applies deterministic rules, and calculates reports. AI can query scoped calculated evidence.
+3. Finance: Janus imports an approved workbook through an impersonated read-only identity, validates rows and sums the recorded ledger classifications without applying rules; entry/reconciliation assistants apply policy before logging. AI can query scoped calculated evidence.
 4. MCP: client obtains an Auth0 token, Praxis validates it, then uses its own upstream Janus token. The external client never receives the upstream credential.
 
 See [data model](data.md), [security](../security/authentication.md), [delivery](../deployments/ci-cd.md).
