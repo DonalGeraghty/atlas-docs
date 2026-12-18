@@ -67,3 +67,11 @@ Decision: Atlas owns shared documentation; app READMEs focus on repository-local
 Consequences: portfolio-friendly, easier cross-project onboarding, but requires disciplined source verification and redaction.
 
 Evidence: [Atlas index](../README.md), [agent instructions](../AGENTS.md).
+
+## ADR-007 — Apply financial policy at entry, not report time (2026-12-18)
+
+Status: accepted; application changes pending merge and deployment.
+
+Decision: Dot and reconciliation assistants classify the ledger once. Janus validates and aggregates explicit type, category, amount, month and inclusion fields. Nyx displays the results. Refunds offset category expenditure; sinking contributions are recognised once by ledger flags. Legacy rules/history are retained but no longer affect reports.
+
+Consequences: one auditable source, deterministic reports and fewer dependencies; incorrect classifications must be corrected at source. See [finance integration](../integrations/finance.md).
