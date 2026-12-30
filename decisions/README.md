@@ -70,8 +70,19 @@ Evidence: [Atlas index](../README.md), [agent instructions](../AGENTS.md).
 
 ## ADR-007 — Apply financial policy at entry, not report time (2026-12-18)
 
-Status: accepted; application changes pending merge and deployment.
+Status: accepted; implemented in Janus main and successful deployment workflow recorded. Nyx implementation and live feature behavior not re-audited on 2026-12-30.
 
 Decision: Dot and reconciliation assistants classify the ledger once. Janus validates and aggregates explicit type, category, amount, month and inclusion fields. Nyx displays the results. Refunds offset category expenditure; sinking contributions are recognised once by ledger flags. Legacy rules/history are retained but no longer affect reports.
 
 Consequences: one auditable source, deterministic reports and fewer dependencies; incorrect classifications must be corrected at source. See [finance integration](../integrations/finance.md).
+
+
+## ADR-008 — Go backend and MCP runtime (recorded 2026-12-30)
+
+Status: implemented in both main branches; deployment workflows successful.
+
+Decision: deliver Janus and Praxis as separately deployed Go binaries in non-root distroless containers. Preserve existing HTTP contracts, Firestore paths, password/session/KMS compatibility and the narrow MCP OAuth/upstream token boundary. Retain the single shared Janus application package where handlers need common state; isolate auth and ledger calculations.
+
+Consequences: Go manifests, tests and CLI replace Python setup. Migration parity tests and contract fixtures protect compatibility. Validate production behavior and measure any performance improvement rather than assuming it.
+
+Evidence: [Janus source](https://github.com/DonalGeraghty/janus-api/blob/a8a3cfa901239699afa9914563db7660120fef69/README.md), [Praxis source](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/README.md), [release evidence](../deployments/ci-cd.md#reviewed-release-evidence).

@@ -1,17 +1,18 @@
 # Praxis MCP
 
-Single-owner, read-only MCP gateway for external AI clients. Praxis Connect is the ChatGPT-facing name used during setup. Python 3.12, FastMCP, stateless HTTP, Uvicorn, httpx and PyJWT. No database or AI provider calls.
+Single-owner, read-only MCP gateway for external AI clients. Praxis Connect V2 is the current ChatGPT-facing integration (previously Praxis Connect). The Go 1.26.5 application uses the official MCP Go SDK, stateless Streamable HTTP at /mcp, net/http and golang-jwt/jwt/v5. It has no database or AI provider calls.
 
-| Tool | Input |
+| Code | Responsibility |
 | --- | --- |
-| get_today_nutrition | None |
-| get_daily_nutrition | date (YYYY-MM-DD) |
-| get_nutrition_history | start, end (1–31 inclusive days) |
+| main.go, config.go | Validate configuration before listening; HTTP server and graceful shutdown |
+| server.go | MCP tool registration, read-only metadata and request bounds |
+| auth.go | OAuth metadata, JWT and JWKS verification; separate private bearer mode |
+| janus.go | Bounded HTTPS client for scoped upstream nutrition reads |
 
-Production is reported configured for OAuth, with a successful ChatGPT nutrition retrieval. Private bearer mode exists for local/controlled testing only. OAuth mode rejects the static bearer credential. See [MCP setup](../integrations/mcp.md) and [authentication](../security/authentication.md).
+The three tool names and arguments remain unchanged; see [MCP integration](../integrations/mcp.md) for the routes and limits. OAuth mode rejects the static bearer credential. Private bearer mode is for controlled testing, never a public fallback.
 
-Local: create/activate Python 3.12 venv, pip install -r requirements.txt, python -m unittest discover -s tests -v. Export configuration from .env.example using synthetic or authorized test credentials; python server.py starts HTTP on port 8080. The process does not load .env automatically.
+Local: Go 1.26.5+, `go test ./...`, `go vet ./...`, `go build .`; securely export required variables from .env.example, then `go run .` (default port 8080). The process does not load .env automatically. Tests use synthetic data and local HTTPS servers. CI checks races, vet, formatting and image build; deployment repeats race tests and vet before cloud authentication, then updates the existing Cloud Run image without replacing runtime settings. The container runs a static non-root binary in a distroless image.
 
-CI builds before Google authentication, pushes an image and updates the existing service image without replacing runtime settings. No need to redeploy merely to change a ChatGPT plugin icon/name.
+The migration keeps the OAuth and upstream contract; [authentication](../security/authentication.md) explains the signing-key cache and [MCP integration](../integrations/mcp.md) documents bounds. Source and workflow success do not establish current connector access or a measured performance improvement.
 
-Sources: [server](https://github.com/DonalGeraghty/praxis-mcp/blob/main/server.py), [OAuth gate](https://github.com/DonalGeraghty/praxis-mcp/blob/main/oauth_gate.py), [Janus client](https://github.com/DonalGeraghty/praxis-mcp/blob/main/janus_client.py), [deployment workflow](https://github.com/DonalGeraghty/praxis-mcp/blob/main/.github/workflows/deploy.yml). Reviewed 2026-12-11.
+Sources: [README](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/README.md), [manifest](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/go.mod), [server](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/server.go), [OAuth gate](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/auth.go), [upstream client](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/janus.go), [server tests](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/server_test.go), [OAuth tests](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/auth_test.go), [deployment workflow](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/.github/workflows/deploy.yml). Reviewed 2026-12-30.

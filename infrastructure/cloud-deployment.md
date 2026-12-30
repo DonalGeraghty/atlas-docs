@@ -1,6 +1,6 @@
 # Cloud deployment and configuration
 
-Reviewed 2026-12-11 from source workflows. Live runtime configuration is not independently verified.
+Janus and Praxis workflow details reviewed 2026-12-30; Nyx retained from earlier review. Live runtime configuration is not independently verified.
 
 For the GitHub-side workflow and the step-by-step OIDC/WIF exchange, see [GitHub Actions delivery guide](../deployments/github-actions.md).
 
@@ -41,14 +41,14 @@ Janus and Praxis build before cloud authentication; Nyx authenticates before ima
 | Nyx build variable | VITE_JANUS_API_URL | Public API origin, optional override |
 | Janus Actions secrets | JWT_SECRET_KEY | Sign account sessions |
 | Janus Actions secrets | VAPID_PRIVATE_KEY, VAPID_PUBLIC_KEY, VAPID_SUBJECT, PUSH_CRON_SECRET | Web Push and scheduler configuration |
-| Janus runtime | FLASK_ENV, OPENAI_MODEL, MISTRAL_MODEL, ANTHROPIC_MODEL | Environment/model defaults |
+| Janus runtime | JANUS_ENV, OPENAI_MODEL, MISTRAL_MODEL, ANTHROPIC_MODEL | Environment/model defaults (FLASK_ENV remains a legacy fallback in code) |
 | Janus runtime | FINANCE_SHEETS_SERVICE_ACCOUNT, AI_KMS_KEY_NAME | Reader and encryption resource references |
 | Praxis runtime | JANUS_API_URL, PRAXIS_AUTH_MODE | Upstream endpoint and authorization mode |
 | Praxis runtime | PRAXIS_OAUTH_ISSUER, PRAXIS_OAUTH_RESOURCE, PRAXIS_OAUTH_SUBJECT, PRAXIS_OAUTH_CLIENT_ID | Exact OAuth resource/owner/client configuration |
 | Praxis Secret Manager reference | JANUS_NUTRITION_TOKEN | Active upstream credential |
 | Praxis Secret Manager reference | PRAXIS_ACCESS_TOKEN | Historical private bearer-mode credential; unused by OAuth gate |
 
-The two Praxis secrets were provisioned during initial setup; verify current attachments and remove unused credential only after confirming no dependency. Auth0 client secret belongs to ChatGPT OAuth client configuration, not Praxis. Janus currently receives several secrets through Actions at deployment; migration to runtime Secret Manager is a proposed improvement, not implemented.
+The two Praxis secrets were provisioned during initial setup; verify current attachments and remove unused credential only after confirming no dependency. Auth0 client secret belongs to ChatGPT OAuth client configuration, not Praxis. Janus's deployment supplies JWT_SECRET_KEY from Actions when set, otherwise preserves an existing Cloud Run value or Secret Manager reference. For an existing service with no key it bootstraps a random 256-bit signing key once; a new service requires an explicitly supplied key. Optional VAPID/push values only update when supplied. Broader migration to runtime Secret Manager remains a possible improvement; live references are unverified.
 
 ## Deployment and rollback
 

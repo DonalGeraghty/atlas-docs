@@ -1,6 +1,6 @@
 # Auth0 and Praxis: configuration explained
 
-Reviewed 2026-12-12. This is a reconstruction and learning guide for the single-owner Praxis Connect integration. The expected configuration follows the [MCP setup reference](mcp.md) and current Praxis source; the live Auth0 dashboard was not independently inspected. Dashboard labels may vary. All examples are synthetic.
+Reviewed 2026-12-30. This is a reconstruction and learning guide for the single-owner Praxis Connect V2 integration. The expected configuration follows the [MCP setup reference](mcp.md) and current Praxis source; the live Auth0 dashboard was not independently inspected. Dashboard labels may vary. All examples are synthetic.
 
 ## Roles and flow
 
@@ -39,7 +39,7 @@ Use a predefined user-delegated OAuth client matching the actual ChatGPT connect
 | PKCE S256 | The client generates a random code verifier, sends its SHA-256 challenge at authorization, and proves possession of the verifier when exchanging the code. Mitigates intercepted-code redemption. | Enforced at the authorization server, not by Praxis. Missing or incorrect verifier causes token exchange failure. |
 | Allowed callback URLs | Exact permitted redirect destinations after login. Copy the callback supplied by the actual ChatGPT connector; do not guess or use broad wildcards. | Wrong URL prevents authorization or code delivery. Praxis does not process the callback. |
 | Connections / user access | Auth0 connections determine which identity sources can authenticate. Restrict signup and access for this single-owner design. | Even a successfully authenticated different user is rejected by the Praxis subject check. |
-| Refresh tokens (if enabled) | Allow a client to obtain new access tokens without repeating interactive login. Their issuance depends on Auth0/client settings and requested scopes. | Praxis accepts access tokens only, not refresh tokens. Actual refresh configuration is unverified. |
+| Refresh tokens (if enabled) | Allow a client to obtain new access tokens without repeating interactive login. Their issuance depends on Auth0/client settings and requested scopes. | Praxis accepts access tokens only, not refresh tokens. Actual refresh configuration is unverified. For recurring reconnects or oauth_refresh_token_missing, check whether Auth0 allows Refresh Token grants/offline access and the client requests offline_access and can retain/rotate refresh tokens. Praxis accepts only access tokens and does not issue, store or redeem refresh tokens; reconnect failures at the token-exchange layer cannot be repaired by changing the upstream Janus token. |
 
 OAuth state helps bind the callback to the initiating browser transaction and mitigate request forgery; it is handled by the OAuth client, not the Praxis gate. A login succeeding does not by itself prove API authorization.
 
@@ -49,7 +49,7 @@ Set the following environment variables on the Praxis service using private depl
 
 | Variable | Purpose and technical effect | Failure mode |
 | --- | --- | --- |
-| PRAXIS_AUTH_MODE=oauth | Selects OAuthGate rather than the legacy static BearerGate; OAuth tool metadata advertises nutrition:read. | Invalid mode fails startup; bearer mode is not the production OAuth design and has no OAuth discovery. |
+| PRAXIS_AUTH_MODE=oauth | Selects the OAuth branch of the Go authorization gate rather than private static bearer mode; OAuth tool metadata advertises nutrition:read. | Invalid mode fails startup; bearer mode is not the production OAuth design and has no OAuth discovery. |
 | PRAXIS_OAUTH_ISSUER=https://tenant.example/ | Trusted Auth0 issuer (iss), with trailing slash; also the base URL for public signing keys. | Invalid URL or missing slash fails configuration; incorrect issuer or key lookup causes rejection. |
 | PRAXIS_OAUTH_RESOURCE=https://praxis.example/mcp | Expected aud and canonical protected resource; also determines the resource metadata URL. | Invalid URL or missing /mcp suffix fails configuration; wrong audience yields 401. |
 | PRAXIS_OAUTH_SUBJECT | Exact authorized user's sub claim, an opaque provider identifier, not an email address. | Missing value fails startup; a different user yields 401. Never publish the real identifier. |
@@ -59,21 +59,21 @@ Set the following environment variables on the Praxis service using private depl
 | PRAXIS_ACCESS_TOKEN | Legacy static bearer secret, used only in bearer mode for controlled testing. | Does not authorize calls in OAuth mode; do not enable a fallback. |
 | PORT | HTTP listening port supplied by the runtime (default 8080). | Incorrect listener configuration can prevent Cloud Run startup or routing. |
 
-Cloud Run terminates HTTPS. External invocation may be allowed at the platform layer so ChatGPT can reach the OAuth discovery endpoint; that is not permission to read nutrition. Praxis must still protect the application with OAuthGate. Verify rejection of unauthorized requests before allowing external invocation. The runtime service account needs only the applicable secret access; GitHub deployment identity is a separate boundary.
+Cloud Run terminates HTTPS. External invocation may be allowed at the platform layer so ChatGPT can reach the OAuth discovery endpoint; that is not permission to read nutrition. Praxis must still protect the application with its OAuth gate. Verify rejection of unauthorized requests before allowing external invocation. The runtime service account needs only the applicable secret access; GitHub deployment identity is a separate boundary.
 
 ## JWT validation and discovery
 
 | Concept | Meaning in this implementation |
 | --- | --- |
-| JWKS | JSON Web Key Set published at the issuer's .well-known/jwks.json endpoint. PyJWKClient obtains the public verification key; the JWT header kid selects a key, supporting signing-key rotation. |
-| iss / aud | Identify the trusted issuer and intended resource. Both are validated by PyJWT against configured values. |
+| JWKS | JSON Web Key Set published at the issuer's .well-known/jwks.json endpoint. Praxis fetches keys only from the configured issuer; kid selects an RSA key. Keys are cached for five minutes and an unknown kid triggers a refresh subject to a five-second cooldown. |
+| iss / aud | Identify the trusted issuer and intended resource. Both are validated by golang-jwt/jwt/v5 against configured values. |
 | sub / azp | Identify the authorized owner and OAuth client. Both are compared explicitly by the gate. |
 | iat / exp | Issued-at and expiration time claims; required by the decoder alongside iss, aud and sub. |
 | scope / gty | Required nutrition:read scope and rejection of the client-credentials grant. |
 | Protected resource metadata | Public GET /.well-known/oauth-protected-resource/mcp (also the generic metadata path) advertises resource, issuer, scope and header bearer method. |
 | WWW-Authenticate | A missing or rejected token receives HTTP 401 with a Bearer challenge pointing to the metadata URL; this helps the client discover how to authorize. |
 
-JWT contents can be decoded without verification. Never trust a decoded claim until signature and claim checks succeed. Bearer tokens must be kept secret even though their payload is readable. OAuthGate rejects malformed tokens, oversized tokens and invalid signatures and adds no-store response headers.
+JWT contents can be decoded without verification. Never trust a decoded claim until signature and claim checks succeed. Bearer tokens must be kept secret even though their payload is readable. The OAuth gate rejects malformed tokens, oversized tokens and invalid signatures and adds no-store response headers.
 
 ## Rebuild and verify
 
@@ -83,7 +83,7 @@ JWT contents can be decoded without verification. Never trust a decoded claim un
 - Verify discovery returns the expected resource and issuer; unauthenticated tool access returns 401.
 - In ChatGPT create or reconnect the custom MCP integration using OAuth, the exact MCP HTTPS URL and the matching Auth0 client configuration. Authorize the intended owner.
 - Test all three nutrition tools with authorized access, then verify wrong issuer, audience, subject, client, scope, expired token, invalid signature and legacy bearer token are rejected. Use synthetic fixtures for negative tests.
-- Run the Praxis unit suite locally with python -m unittest discover -s tests -v. The existing OAuth tests cover discovery, successful synthetic authorization, several invalid claims, wrong signing key, malformed token and missing owner configuration. These tests are not evidence of live Auth0 settings.
+- Run the Praxis unit suite locally with `go test -race ./...`. The existing OAuth tests cover discovery, successful synthetic authorization, several invalid claims, wrong signing key, malformed token and missing owner configuration. These tests are not evidence of live Auth0 settings.
 
 ## Troubleshooting
 
@@ -98,9 +98,9 @@ JWT contents can be decoded without verification. Never trust a decoded claim un
 
 ## References
 
-- [Praxis OAuth gate](https://github.com/DonalGeraghty/praxis-mcp/blob/10ff26e9fa3550af0bc29fcf211594fb74556e2e/oauth_gate.py)
-- [Praxis server](https://github.com/DonalGeraghty/praxis-mcp/blob/10ff26e9fa3550af0bc29fcf211594fb74556e2e/server.py)
-- [OAuth tests](https://github.com/DonalGeraghty/praxis-mcp/blob/10ff26e9fa3550af0bc29fcf211594fb74556e2e/tests/test_oauth.py)
+- [Praxis OAuth gate](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/auth.go)
+- [Praxis server](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/server.go)
+- [OAuth tests](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/auth_test.go)
 - [Existing security boundaries](../security/authentication.md)
 - [OAuth authorization code and PKCE](https://www.rfc-editor.org/rfc/rfc7636), [JWT](https://www.rfc-editor.org/rfc/rfc7519), [resource indicators](https://www.rfc-editor.org/rfc/rfc8707), [protected resource metadata](https://www.rfc-editor.org/rfc/rfc9728)
 

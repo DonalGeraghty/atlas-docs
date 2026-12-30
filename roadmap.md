@@ -4,10 +4,11 @@ A small, evidence-driven backlog. Items below are proposed or unverified, not sh
 
 ## Verify the current platform
 
-- Confirm the three production workflows after service-account retirement and check feature-level regression results.
+- Janus and Praxis reviewed main-branch deployment workflows succeeded; verify Nyx's current release, live traffic/IAM and post-migration feature-level regressions. See [release evidence](deployments/ci-cd.md#reviewed-release-evidence).
 - Check reminder scheduler state and the default compute service account's dependencies and Editor grant.
 - Verify that all three MCP tools work through the current ChatGPT connection.
-- Reconcile Nyx and Praxis README drift against actual main-branch behavior.
+- Reconcile remaining Nyx README drift against its current main-branch behavior.
+- Confirm refresh-token issuance/renewal for Praxis Connect V2 and scheduled client runs; no live Auth0 settings were audited.
 - Confirm new habit state persists in habits/state and old check-ins are intentionally retained or cleared.
 
 ## Potential engineering improvements

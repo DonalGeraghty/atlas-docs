@@ -11,8 +11,8 @@ Unified browser application for habits, nutrition and finance. React/Vite SPA se
 
 App.jsx holds routes and layout, AuthContext handles sessions, src/config/api.js is the shared API client. Feature code is organized under src/features for habits and finance. Janus owns validation and persistence.
 
-Development: use Node version from .nvmrc, npm ci, npm run dev, npm run check, npm run build. For a synthetic full-stack demo start Janus with python run_demo.py, then npm run dev:demo in Nyx. Select the local demo sign-in. No production credentials are needed; data resets on restart.
+Development: use Node version from .nvmrc, npm ci, npm run dev, npm run check, npm run build. For a synthetic full-stack demo start Janus with `go run ./cmd/janus demo`, then npm run dev:demo in Nyx. Select the local demo sign-in. No production credentials are needed; data resets on restart.
 
 VITE_JANUS_API_URL is public build-time configuration; do not embed secrets. The frontend runtime identity is separate from the backend. Old Aether and Minerva redirect containers exist for reversible temporary redirects; active old-host deployment is not assumed.
 
-Source: [Nyx repository](https://github.com/DonalGeraghty/nyx-ui), [package manifest](https://github.com/DonalGeraghty/nyx-ui/blob/main/package.json), [workflow](https://github.com/DonalGeraghty/nyx-ui/blob/main/.github/workflows/deploy-gcp.yml). Reviewed 2026-12-18 (finance changes pending deployment).
+Source: [Nyx repository](https://github.com/DonalGeraghty/nyx-ui), [package manifest](https://github.com/DonalGeraghty/nyx-ui/blob/main/package.json), [workflow](https://github.com/DonalGeraghty/nyx-ui/blob/main/.github/workflows/deploy-gcp.yml). Nyx reviewed 2026-12-18; Janus demo command refreshed 2026-12-30. Nyx deployment not re-audited.

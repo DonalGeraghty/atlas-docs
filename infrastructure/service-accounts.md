@@ -39,4 +39,6 @@ gcloud artifacts repositories get-iam-policy "$REPOSITORY" --project="$PROJECT_I
 
 Project policy alone is insufficient: inspect resource policies, service-account policies, inherited grants, key policies and workbook sharing. Do not publish raw policy output. For further retirement, check dependencies, disable first where possible, monitor and verify before deletion.
 
-Sources: [Janus Sheets provisioning](https://github.com/DonalGeraghty/janus-api/blob/main/scripts/setup_sheets_reader.py), [deployment guide](cloud-deployment.md), owner-reported IAM setup and inventory. [Cloud overview](google-cloud.md).
+Provisioning source link updated 2026-12-30; the reported IAM inventory above has not been re-audited.
+
+Sources: [Janus Sheets provisioning](https://github.com/DonalGeraghty/janus-api/blob/a8a3cfa901239699afa9914563db7660120fef69/internal/app/admin.go), [deployment guide](cloud-deployment.md), owner-reported IAM setup and inventory. [Cloud overview](google-cloud.md).
