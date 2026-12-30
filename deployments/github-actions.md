@@ -1,6 +1,6 @@
 # GitHub Actions: build, authenticate and deploy
 
-Reviewed 2026-12-11 against the three production workflows. This is the detailed delivery guide; [CI/CD overview](ci-cd.md) describes release policy and [cloud deployment](../infrastructure/cloud-deployment.md) lists runtime configuration.
+Reviewed 2026-12-30 against Janus and Praxis production workflows (Nyx description retained from the earlier review). This is the detailed delivery guide; [CI/CD overview](ci-cd.md) describes release policy and [cloud deployment](../infrastructure/cloud-deployment.md) lists runtime configuration.
 
 ## What GitHub Actions does
 
@@ -26,12 +26,12 @@ This is a conceptual sequence: Nyx authenticates before its deployment image bui
 | Repository | Workflow files | Trigger and checks |
 | --- | --- | --- |
 | Nyx | deploy-gcp.yml | Push to main or codex branches, PR, manual dispatch. Separate check job runs npm ci, ESLint, Vitest, production bundle verification and legacy redirect container checks. Production job depends on checks and runs only on main outside PR events. |
-| Janus | deploy.yml | Push/PR on main or master and manual dispatch, but deployment job runs only on main outside PR events. Python 3.11, dependency install, import validation, full unittest suite, image build and deployment. |
-| Janus | finance-checks.yml | PR targeting main and a specific historical fix branch. Despite its name, runs the full unittest discovery suite with synthetic test configuration. |
-| Praxis | test.yml | PR and main pushes. Python 3.12 and full unittest discovery. |
-| Praxis | deploy.yml | Main push or manual dispatch from main. Repeats tests, builds image and deploys. |
+| Janus | deploy.yml | Main push or manual dispatch from main; calls ci.yml as a required checks job, builds the Go image, federates, pushes, deploys and calls /health. |
+| Janus | ci.yml | PR targeting main, selected migration/fix branch pushes and workflow_call. Go from go.mod, Java 21 for Firestore emulator, gofmt, go vet, CLI help, go test -race with emulator and Docker build. |
+| Praxis | test.yml | PR and main pushes; Go from go.mod, go test -race, go vet, gofmt and Docker build. |
+| Praxis | deploy.yml | Main push or manual dispatch from main; repeats race tests and vet, builds Go image before federation, updates existing service and reports ready revision. |
 
-Nyx uses the production GitHub environment and cancels older in-progress runs in the same workflow/ref concurrency group. Praxis serializes deployments using a production concurrency group without cancelling the running deployment. Janus deploy.yml has no explicit concurrency group in the reviewed source. Required branch protection and environment approvals must be verified separately; workflow triggers alone do not establish that checks are mandatory.
+Nyx uses the production GitHub environment and cancels older in-progress runs in the same workflow/ref concurrency group. Praxis serializes deployments using a production concurrency group without cancelling the running deployment. Janus also serializes production deployments without cancelling an in-flight deployment, protecting initial JWT key provisioning. Required branch protection and environment approvals must be verified separately; workflow triggers alone do not establish that checks are mandatory.
 
 ## Authentication: GitHub to Google Cloud
 
@@ -155,7 +155,7 @@ Never reinstate a long-lived JSON key or relax federation conditions to bypass a
 
 - [Nyx deploy workflow](https://github.com/DonalGeraghty/nyx-ui/blob/main/.github/workflows/deploy-gcp.yml)
 - [Janus deploy workflow](https://github.com/DonalGeraghty/janus-api/blob/main/.github/workflows/deploy.yml)
-- [Janus PR checks](https://github.com/DonalGeraghty/janus-api/blob/main/.github/workflows/finance-checks.yml)
+- [Janus PR checks](https://github.com/DonalGeraghty/janus-api/blob/a8a3cfa901239699afa9914563db7660120fef69/.github/workflows/ci.yml)
 - [Praxis deploy workflow](https://github.com/DonalGeraghty/praxis-mcp/blob/main/.github/workflows/deploy.yml)
 - [Praxis tests](https://github.com/DonalGeraghty/praxis-mcp/blob/main/.github/workflows/test.yml)
 - [Nyx keyless migration](https://github.com/DonalGeraghty/nyx-ui/pull/29), [Janus migration](https://github.com/DonalGeraghty/janus-api/pull/50), [Praxis deployment](https://github.com/DonalGeraghty/praxis-mcp/pull/2)

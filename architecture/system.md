@@ -1,6 +1,6 @@
 # System architecture
 
-Reviewed 2026-12-11. Source behavior checked against the application repositories; live settings are owner-reported unless explicitly noted.
+Reviewed 2026-12-30. Janus and Praxis source behavior rechecked; Nyx retained from earlier review; live settings are owner-reported unless explicitly noted.
 
 ```mermaid
 flowchart LR
@@ -17,7 +17,7 @@ flowchart LR
     M[Secret Manager] -. Upstream credential .-> P
 ```
 
-Nyx is a static React application, served by nginx. Its browser-side code sends requests directly to Janus; the Nyx container is not a backend proxy. Janus is the shared Flask backend, with business logic separated from routes and persistence. Praxis is a stateless FastMCP adapter; it has no database and does not invoke an AI provider.
+Nyx is a static React application, served by nginx. Its browser-side code sends requests directly to Janus; the Nyx container is not a backend proxy. Janus is the shared Go REST backend, built on net/http with internal application, auth and ledger packages. Praxis is a standalone Go MCP SDK server using stateless Streamable HTTP; it has no database and does not invoke an AI provider.
 
 ## Boundaries
 
@@ -31,11 +31,11 @@ Nyx is a static React application, served by nginx. Its browser-side code sends 
 
 ## Data flows
 
-1. Nutrition: user submits meal for analysis, reviews estimates, explicitly logs entry; Janus persists account-owned records. Praxis reads only existing records.
+1. Nutrition: user submits text and/or a meal image for analysis through Janus to the selected vision-capable provider when applicable, reviews estimates and explicitly logs an entry; Janus persists account-owned records, not the image attachments. Praxis reads only existing records.
 2. Habits: Nyx changes schedules/check-ins through Janus; transactional state and dated records are separate.
 3. Finance: Janus imports an approved workbook through an impersonated read-only identity, validates rows and sums the recorded ledger classifications without applying rules; entry/reconciliation assistants apply policy before logging. AI can query scoped calculated evidence.
 4. MCP: client obtains an Auth0 token, Praxis validates it, then uses its own upstream Janus token. The external client never receives the upstream credential.
 
 See [data model](data.md), [security](../security/authentication.md), [delivery](../deployments/ci-cd.md).
 
-Sources: [Nyx](https://github.com/DonalGeraghty/nyx-ui), [Janus](https://github.com/DonalGeraghty/janus-api), [Praxis](https://github.com/DonalGeraghty/praxis-mcp).
+Sources: [Nyx](https://github.com/DonalGeraghty/nyx-ui), [Janus source](https://github.com/DonalGeraghty/janus-api/blob/a8a3cfa901239699afa9914563db7660120fef69/README.md), [Praxis source](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/README.md).

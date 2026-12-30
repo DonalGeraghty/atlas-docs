@@ -1,6 +1,6 @@
 # Google Cloud infrastructure
 
-Reviewed 2026-12-11. This is the entry point for the cloud platform behind Nyx, Janus and Praxis. Application services run in europe-west1 (Belgium). The service account inventory and production configuration are owner-reported; source-confirmed workflow behavior is identified separately. Project IDs, credentials, personal identifiers and live sensitive configuration values are omitted.
+Janus and Praxis source details refreshed 2026-12-30; cloud inventory and Nyx details retained from earlier review. This is the entry point for the cloud platform behind Nyx, Janus and Praxis. Application services run in europe-west1 (Belgium). The service account inventory and production configuration are owner-reported; source-confirmed workflow behavior is identified separately. Project IDs, credentials, personal identifiers and live sensitive configuration values are omitted.
 
 ## Infrastructure map
 
@@ -40,8 +40,8 @@ flowchart TD
 | IAM | Service identities and resource-level authorization | Workflow and setup scripts; live grants unverified |
 | Workload Identity Federation / Security Token Service | Exchanges trusted GitHub OIDC identity for temporary Google credentials | Workflow source; owner-reported provider |
 | IAM Service Account Credentials API | Enables keyless Sheets reader impersonation | Setup script |
-| Google Sheets API | Reads approved finance workbook; no ledger writes | Janus source/setup script |
-| Firebase Admin SDK | Server-side initialization and Firestore access; not a separate database | Janus source |
+| Google Sheets API | Reads approved finance workbook; no ledger writes | Janus source/admin CLI |
+| Google Cloud Go Firestore SDK | Server-side Firestore access; not a separate database | Janus source |
 | Cloud Logging | Cloud Run request/container diagnostics; application logs | Platform capability; retention and exclusions unverified |
 | Cloud Monitoring | Cloud Run metrics and potential alerts | Platform capability; custom alert configuration unverified |
 | Service Usage | Enables required Google APIs during provisioning | Setup scripts |
@@ -54,8 +54,8 @@ Google Sheets is an external Google Workspace data source, not a second Cloud Fi
 | Service | Container | Runtime identity | Deployment behavior |
 | --- | --- | --- | --- |
 | nyx | React/Vite static build served by nginx, port 8080 | nyx-ui-runtime | Deploy image and explicit runtime identity; startup/liveness /health probes |
-| janus-api | Python/Flask API, port 8080 | janus-api | Deploy image with application environment configuration and explicit identity; /health smoke test |
-| praxis-mcp | Python/FastMCP/Uvicorn, port 8080 | praxis-mcp-runtime | Update existing image only; preserve runtime configuration and invocation policy |
+| janus-api | Go REST API, port 8080 | janus-api | Deploy image with application environment configuration and explicit identity; /health smoke test |
+| praxis-mcp | Go MCP SDK, stateless HTTP, port 8080 | praxis-mcp-runtime | Update existing image only; preserve runtime configuration and invocation policy |
 
 Nyx and Janus workflows configure 512 MiB, 1 CPU and maximum 10 instances. Nyx explicitly sets minimum 0; Janus sets a 300-second timeout. Praxis initial owner-reported provisioning used 512 MiB, 1 CPU and 0–2 instances; current configuration must be checked in Cloud Run. These are configuration observations, not performance or availability guarantees.
 
@@ -70,4 +70,4 @@ Nyx and Janus allow network-level public invocation; Janus protects account rout
 
 Shared reference: [CI/CD](../deployments/ci-cd.md), [authentication](../security/authentication.md), [data ownership](../architecture/data.md), [operations](../runbooks/operations.md).
 
-Sources: [Nyx workflow](https://github.com/DonalGeraghty/nyx-ui/blob/main/.github/workflows/deploy-gcp.yml), [Janus workflow](https://github.com/DonalGeraghty/janus-api/blob/main/.github/workflows/deploy.yml), [Praxis workflow](https://github.com/DonalGeraghty/praxis-mcp/blob/main/.github/workflows/deploy.yml), [Sheets provisioning](https://github.com/DonalGeraghty/janus-api/blob/main/scripts/setup_sheets_reader.py). Live inventory and historical setup are owner-reported.
+Sources: [Nyx workflow](https://github.com/DonalGeraghty/nyx-ui/blob/main/.github/workflows/deploy-gcp.yml), [Janus workflow](https://github.com/DonalGeraghty/janus-api/blob/main/.github/workflows/deploy.yml), [Praxis workflow](https://github.com/DonalGeraghty/praxis-mcp/blob/main/.github/workflows/deploy.yml), [Sheets provisioning](https://github.com/DonalGeraghty/janus-api/blob/a8a3cfa901239699afa9914563db7660120fef69/internal/app/admin.go). Live inventory and historical setup are owner-reported.

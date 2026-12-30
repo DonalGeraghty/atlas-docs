@@ -1,6 +1,6 @@
 # External AI / MCP integration
 
-Reviewed 2026-12-11. The owner reported successful live ChatGPT nutrition retrieval. The server supports three read-only tools; finance and habits are not exposed.
+Reviewed 2026-12-30. The owner previously reported successful ChatGPT nutrition retrieval. The current Go server preserves three read-only tools; finance and habits are not exposed. The [release evidence](../deployments/ci-cd.md#reviewed-release-evidence) records the successful deployment run, not a fresh connector test.
 
 ```mermaid
 sequenceDiagram
@@ -29,15 +29,15 @@ sequenceDiagram
 | get_daily_nutrition(date) | /api/v1/external-llm/nutrition/daily?date=YYYY-MM-DD |
 | get_nutrition_history(start,end) | /api/v1/external-llm/nutrition/history?start=YYYY-MM-DD&end=YYYY-MM-DD |
 
-Calendar dates use Europe/Dublin; maximum history 31 inclusive days. Daily responses contain date, timezone, entry_count, data_status, totals and recorded items; history omits individual entries. More than 500 entries on a day returns an error rather than truncated totals. No raw source messages, write operations or provider calls. No_entries means no recorded entries.
+Calendar dates use Europe/Dublin; maximum history 31 inclusive days. Daily responses contain date, timezone, entry_count, data_status, totals and recorded items; history omits individual entries. More than 500 entries on a day returns an error rather than truncated totals. No raw source messages, write operations or provider calls. `no_entries` means no recorded entries. Praxis checks dates before contacting Janus and limits MCP request bodies to 1 MiB and upstream responses to 8 MiB of a single JSON object. Its reused HTTP client has a 15-second timeout and does not follow redirects or expose upstream error bodies. Praxis responses use Cache-Control: no-store; Janus external nutrition responses likewise use no-store.
 
 ## ChatGPT connectors
 
-Reviewed 2026-12-12; subscription and usage are owner-reported.
+Connector naming refreshed 2026-12-30 from the Praxis README; subscription and usage are owner-reported.
 
 | Connector | Purpose | Ownership | Cost |
 | --- | --- | --- | --- |
-| [Praxis Connect](../applications/praxis.md) | Retrieve recorded nutrition from Nyx through Janus | Self-developed | No separate connector subscription |
+| [Praxis Connect V2](../applications/praxis.md) | Retrieve recorded nutrition from Nyx through Janus | Self-developed | No separate connector subscription |
 | Fitness AI Connector | Retrieve Garmin activity, workouts and fitness data | Third-party | Paid recurring subscription |
 
 Fitness AI Connector is an independent external dependency connected directly to ChatGPT, not part of the self-hosted application infrastructure. It does not extend the Praxis nutrition API. Subscription billing details are maintained privately.
@@ -55,4 +55,4 @@ For the purpose of each setting, reconstruction steps and common errors, see [Au
 
 See [authentication](../security/authentication.md) and [operational troubleshooting](../runbooks/operations.md).
 
-Sources: [Praxis server](https://github.com/DonalGeraghty/praxis-mcp/blob/main/server.py), [OAuth gate](https://github.com/DonalGeraghty/praxis-mcp/blob/main/oauth_gate.py), [Janus route](https://github.com/DonalGeraghty/janus-api/blob/main/routes/external_llm_nutrition.py), [OAuth implementation PR](https://github.com/DonalGeraghty/praxis-mcp/pull/3).
+Sources: [Praxis server](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/server.go), [OAuth gate](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/auth.go), [Janus route](https://github.com/DonalGeraghty/janus-api/blob/a8a3cfa901239699afa9914563db7660120fef69/internal/app/nutrition.go), [OAuth implementation PR](https://github.com/DonalGeraghty/praxis-mcp/pull/3).

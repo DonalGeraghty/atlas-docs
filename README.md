@@ -43,22 +43,22 @@ Nyx is the user-facing interface. Janus owns application data and enforces accou
 | Layer | Technologies |
 | --- | --- |
 | Frontend | React, JavaScript, Vite, nginx |
-| Backend | Python, Flask, REST APIs |
-| MCP integration | Python, FastMCP, HTTP transport |
+| Backend | Go 1.26.5, net/http, REST APIs |
+| MCP integration | Go 1.26.5, official MCP Go SDK, stateless Streamable HTTP |
 | Storage | Google Cloud Firestore; Google Sheets for the authoritative finance workbook |
 | AI | OpenAI, Anthropic and Mistral provider integrations |
 | Identity | Application bearer sessions, Auth0 OAuth, JWT validation |
 | Cloud | Google Cloud Run, Artifact Registry, Secret Manager, Cloud KMS, IAM |
 | Delivery | GitHub Actions, Docker, Workload Identity Federation |
-| Testing | Vitest, ESLint, Python automated tests and CI |
+| Testing | Vitest, ESLint, Go tests (race detector), Firestore emulator and CI |
 
 ## Capabilities
 
-- **Nutrition:** meal analysis, reviewed logging, calorie and protein totals, history, charts and export.
+- **Nutrition:** text/image meal analysis, reviewed logging, calorie and protein totals, history, charts and export.
 - **Habits:** habit management, check-ins, streaks and calendars.
 - **Finance:** read-only workbook import, transaction ledger, deterministic sums of recorded ledger classifications, cash-flow analysis and AI-assisted questions. Google Sheets remains the authoritative source.
 - **External AI access:** Praxis currently exposes nutrition tools only: today's nutrition, a selected day's entries and bounded daily history. Missing records do not imply fasting.
-- **Account management:** shared authentication, account settings and encrypted per-user AI credentials.
+- **Account management:** shared authentication, configurable workspace visibility and encrypted per-user AI credentials.
 
 Finance and habit tools for external MCP clients are potential extensions, not currently documented as implemented.
 
@@ -72,7 +72,7 @@ Finance and habit tools for external MCP clients are potential extensions, not c
 - Treat deployment workflows as delivery mechanisms, not unrestricted infrastructure administrators.
 - Verify authentication failures, deployment success and core user flows after infrastructure changes.
 
-A December 2026 migration introduced keyless deployments for Nyx, Janus and Praxis. Legacy service accounts were subsequently removed according to the owner's console inventory. Full post-removal regression evidence and current IAM permissions remain to be verified. All three main-branch deployment workflows now use federation without a persistent-key fallback. Some application README instructions still describe older configurations; inspect the actual workflow and live cloud configuration before operating production.
+A December 2026 migration introduced keyless deployments for Nyx, Janus and Praxis. Legacy service accounts were subsequently removed according to the owner's console inventory. Full post-removal regression evidence and current IAM permissions remain to be verified. All three main-branch deployment workflows now use federation without a persistent-key fallback. Janus and Praxis are now implemented in Go; their reviewed main-branch deployment runs completed successfully on 26 and 29 December respectively. See [release evidence](deployments/ci-cd.md#reviewed-release-evidence) for the exact commits and remaining checks. Live cloud configuration and end-to-end connector authorization still require verification.
 
 ## Documentation index
 
@@ -107,4 +107,4 @@ Atlas is a living technical reference, not a deployment target. This public over
 - [Janus documentation](https://github.com/DonalGeraghty/janus-api/blob/main/README.md)
 - [Praxis documentation](https://github.com/DonalGeraghty/praxis-mcp/blob/main/README.md)
 
-Last reviewed: 2026-12-11.
+Last reviewed: 2026-12-30 (Janus and Praxis; Nyx-specific implementation not re-audited).
