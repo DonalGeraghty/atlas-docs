@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-31 against [Olympus 2c23047](https://github.com/DonalGeraghty/olympus-infra/tree/2c2304798d6b0249195ebbb19d43c5f7621f6388) and selected live Google Cloud metadata.
 
-Olympus owns the Terraform configuration and infrastructure tests for Nyx, Janus and Praxis. **The production GCS backend tracks three Artifact Registry repositories.** The committed defaults select no resources. Use the complete private configuration for the existing state.
+Olympus owns the Terraform configuration and infrastructure tests for Nyx, Janus and Praxis. **The production GCS backend tracks three Artifact Registry repositories and five user-managed service accounts.** The committed defaults select no resources. Use the complete private configuration for the existing state.
 
 ## What the repository covers
 
@@ -10,7 +10,7 @@ Olympus owns the Terraform configuration and infrastructure tests for Nyx, Janus
 | --- | --- | --- |
 | [State storage](https://github.com/DonalGeraghty/olympus-infra/tree/main/bootstrap) | A separate Terraform root defines a versioned GCS bucket with uniform access, public access prevention and deletion safeguards. | Review effective access, independent recovery and lock contention. |
 | [Access](https://github.com/DonalGeraghty/olympus-infra/tree/main/modules/access) | Opt-in API enablement and individual IAM members for selected resources. | Verify each enabled API and direct unconditional grant before import. Exclude inherited roles and secret payloads. |
-| [Production](https://github.com/DonalGeraghty/olympus-infra/tree/main/environments/production) | The GCS-backed root passes explicitly selected standard Docker repositories and user-managed service accounts to the [foundation module](https://github.com/DonalGeraghty/olympus-infra/tree/main/modules/foundation). | Verify settings and obtain approval before importing service accounts. Repeat the no-change check after each import. |
+| [Production](https://github.com/DonalGeraghty/olympus-infra/tree/main/environments/production) | The GCS-backed root passes explicitly selected standard Docker repositories and user-managed service accounts to the [foundation module](https://github.com/DonalGeraghty/olympus-infra/tree/main/modules/foundation). | Repeat the no-change check after each import and verify the full expected resource set. |
 | [Validation](https://github.com/DonalGeraghty/olympus-infra/blob/main/.github/workflows/validate.yml) | CI checks formatting, validates configurations with backends disabled, runs mocked tests, checks inventory script syntax and tests the Python plan checker. | Live plans and applies are outside this workflow. |
 
 ## Verification on 2026-12-31
@@ -22,6 +22,10 @@ The approved bootstrap plan created one EU bucket. Storage metadata confirmed ve
 Bootstrap state remains local with a user-encrypted backup on the same machine. Establish independent recovery before relying on it for disaster recovery.
 
 The approved imports added the Nyx, Janus and Praxis Docker repositories one at a time. The first plan proposed adding a Docker settings block. The [tested module revision](https://github.com/DonalGeraghty/olympus-infra/commit/f186127247ba460d8442d70bc7850a98c5fd5466) preserves an absent block. Each import then passed its baseline. A repeat production plan confirmed all three addresses, zero managed changes and no recorded drift. No registry changes were applied. Use this revision or a successor that includes the fix when checking the production baseline.
+
+After an encrypted state backup, the [merged foundation module](https://github.com/DonalGeraghty/olympus-infra/blob/61c666f7ab5bfc3ad927cf20c90d8405bfa614e5/modules/foundation/main.tf) tracked the five named user-managed [service accounts](service-accounts.md). Each import passed a separate baseline. A repeat plan confirmed all eight resources with zero changes or recorded drift. The default compute identity, IAM grants and account keys were outside this batch.
+
+Service Usage reported 12 of the 13 [candidate APIs](https://github.com/DonalGeraghty/olympus-infra/blob/61c666f7ab5bfc3ad927cf20c90d8405bfa614e5/inventory/atlas.json) enabled. Exclude the remaining candidate from adoption pending review. No API was imported, enabled or disabled.
 
 ## Ownership during adoption
 
