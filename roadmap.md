@@ -39,7 +39,9 @@ Terraform adoption has started in [Olympus](infrastructure/olympus.md). Kubernet
 - [ ] Import existing resources incrementally; require reviewed plans with no unintended changes before applying. Protect Firestore and other critical resources from accidental deletion.
 - [x] Configure the dedicated [read-only planner](infrastructure/olympus.md#manual-production-plan) and verify the local production check.
 - [x] Verify a [manual production plan from GitHub Actions](infrastructure/olympus.md#manual-production-plan) on main, including federation and the full expected resource set.
-- [ ] Assess branch protections and security scanning. Design separate approval and deployment permissions before adding any apply workflow.
+- [x] Verify the [Terraform security scan](infrastructure/olympus.md#scheduled-drift-checks-and-security-scanning) on a pull request.
+- [ ] Confirm the first scheduled production plan on main, including authentication and the complete resource count.
+- [ ] Assess branch protections and required checks. Design separate approval and deployment permissions before adding any apply workflow.
 - [ ] Separate Cloud Run application image releases from infrastructure configuration ownership to prevent unintended rollbacks.
 - [ ] Add infrastructure regression tests and document drift detection, rollback, recovery and costs.
 
