@@ -45,6 +45,14 @@ On 2026-12-31, the [first manual GitHub Actions run](https://github.com/DonalGer
 
 Follow the [operator guide](https://github.com/DonalGeraghty/olympus-infra/blob/main/docs/production-plan.md) to repeat the check. Avoid concurrent state maintenance because this identity cannot write a lock. A successful check does not authorize an apply.
 
+## Scheduled drift checks and security scanning
+
+On 2026-12-31, the planner's federation condition was extended to accept scheduled runs as well as manual dispatch. The existing owner, repository, branch, environment and workflow restrictions remain in force. No new resource permissions were granted. A [manual run after the change](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53003039350) verified all 34 resources without drift.
+
+[Olympus PR 4](https://github.com/DonalGeraghty/olympus-infra/pull/4) schedules the same read-only check for 07:17 UTC daily on main. The first scheduled run remains unverified. Confirm that the job ran and reported the expected resource count. A missing or skipped run gives no assurance. See the [operator guide](https://github.com/DonalGeraghty/olympus-infra/blob/23540d79154707ea0d635eaa6c164ee8ab60d5c3/docs/production-plan.md) for scheduling and failure handling.
+
+The [Terraform security job](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53003205713/job/164114320725) passed on the PR. It uses synthetic inputs and fails on high or critical Trivy findings without cloud credentials. Local testing caught an excessive project role through the access module but missed a standalone public bucket grant when the target bucket definition was absent. Continue checking live IAM policies separately.
+
 ## Ownership during adoption
 
 The [application workflows](cloud-deployment.md) retain Cloud Run delivery. Nyx and Janus also set runtime configuration during deployment. Agree on ownership of individual fields and move sensitive values to secret references before transferring runtime settings to Terraform. Federation configuration, Firestore, KMS keys, secret objects and Scheduler remain outside the current modules.
