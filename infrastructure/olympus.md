@@ -35,6 +35,14 @@ After an encrypted state backup, the [access module](https://github.com/DonalGer
 
 Each import passed a separate plan check. The repeat plan verified all 34 expected resources with no changes or recorded drift. A separate read of the live policies confirmed all 14 target, role and member combinations. No IAM policies changed and no secret payloads were accessed. Federation, inherited permissions and conditional grants were outside this batch. The checks do not establish [effective access](service-accounts.md).
 
+## Manual production plan
+
+On 2026-12-31, the owner approved a dedicated read-only planner. The federation provider and service account binding were checked against the Olympus repository, owner, manual dispatch, workflow and main branch restrictions. The GitHub environment accepted only the main branch and contained the expected encrypted inputs. The planner can read selected resource and IAM metadata, list the state bucket and read the production state object. It has no deployment role. The planner infrastructure remains outside the 34-resource baseline.
+
+The [proposed workflow](https://github.com/DonalGeraghty/olympus-infra/blob/b809d84185026e10621ed24d25028c6c39ed0a01/.github/workflows/production-plan.yml) runs separately from PR validation. A local test initially detected a changed project policy fingerprint after the planner grant. A separately approved refresh-only operation updated that metadata in state. The subsequent local plan verified all 34 resources with no changes or drift using local credentials.
+
+**GitHub execution remains unverified.** After [Olympus PR 3](https://github.com/DonalGeraghty/olympus-infra/pull/3) merges, follow the [operator guide](https://github.com/DonalGeraghty/olympus-infra/blob/b809d84185026e10621ed24d25028c6c39ed0a01/docs/production-plan.md) to verify federation and effective planner access. Avoid concurrent state maintenance because this identity cannot write a lock. A successful check does not authorize an apply.
+
 ## Ownership during adoption
 
 The [application workflows](cloud-deployment.md) retain Cloud Run delivery. Nyx and Janus also set runtime configuration during deployment. Agree on ownership of individual fields and move sensitive values to secret references before transferring runtime settings to Terraform. Federation configuration, Firestore, KMS keys, secret objects and Scheduler remain outside the current modules.
