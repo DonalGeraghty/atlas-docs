@@ -39,9 +39,11 @@ Each import passed a separate plan check. The repeat plan verified all 34 expect
 
 On 2026-12-31, the owner approved a dedicated read-only planner. The federation provider and service account binding were checked against the Olympus repository, owner, manual dispatch, workflow and main branch restrictions. The GitHub environment accepted only the main branch and contained the expected encrypted inputs. The planner can read selected resource and IAM metadata, list the state bucket and read the production state object. It has no deployment role. The planner infrastructure remains outside the 34-resource baseline.
 
-The [proposed workflow](https://github.com/DonalGeraghty/olympus-infra/blob/b809d84185026e10621ed24d25028c6c39ed0a01/.github/workflows/production-plan.yml) runs separately from PR validation. A local test initially detected a changed project policy fingerprint after the planner grant. A separately approved refresh-only operation updated that metadata in state. The subsequent local plan verified all 34 resources with no changes or drift using local credentials.
+The [production workflow](https://github.com/DonalGeraghty/olympus-infra/blob/0e2b286bb419193b0b41e5c22593e9bacde0caf4/.github/workflows/production-plan.yml) runs separately from PR validation. A local test initially detected a changed project policy fingerprint after the planner grant. A separately approved refresh-only operation updated that metadata in state. The subsequent local plan verified all 34 resources with no changes or drift using local credentials.
 
-**GitHub execution remains unverified.** After [Olympus PR 3](https://github.com/DonalGeraghty/olympus-infra/pull/3) merges, follow the [operator guide](https://github.com/DonalGeraghty/olympus-infra/blob/b809d84185026e10621ed24d25028c6c39ed0a01/docs/production-plan.md) to verify federation and effective planner access. Avoid concurrent state maintenance because this identity cannot write a lock. A successful check does not authorize an apply.
+On 2026-12-31, the [first manual GitHub Actions run](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53002109965) on main at `0e2b286` authenticated through federation and verified all 34 expected resources with no changes or drift. No apply ran.
+
+Follow the [operator guide](https://github.com/DonalGeraghty/olympus-infra/blob/main/docs/production-plan.md) to repeat the check. Avoid concurrent state maintenance because this identity cannot write a lock. A successful check does not authorize an apply.
 
 ## Ownership during adoption
 
