@@ -5,7 +5,8 @@ Checked items record completed work at the scope stated. Open items track propos
 ## Verify the current platform
 
 - Janus and Praxis reviewed main-branch deployment workflows succeeded; verify Nyx's current release, live traffic/IAM and post-migration feature-level regressions. See [release evidence](deployments/ci-cd.md#reviewed-release-evidence).
-- Check reminder scheduler state and the default compute service account's dependencies and Editor grant.
+- Check reminder delivery beyond the [regional Scheduler query](infrastructure/olympus.md#verification-on-2026-12-31). Audit default compute identity dependencies before reducing access.
+- Review Firestore deletion safeguards, point-in-time recovery and independent restore options before database adoption.
 - Verify that all three MCP tools work through the current ChatGPT connection.
 - Reconcile remaining Nyx README drift against its current main-branch behavior.
 - Confirm refresh-token issuance/renewal for Praxis Connect V2 and scheduled client runs; no live Auth0 settings were audited.
@@ -27,8 +28,11 @@ Terraform adoption has started in [Olympus](infrastructure/olympus.md). Kubernet
 
 - [x] Establish Olympus as the dedicated infrastructure repository and keep Atlas as the cross-project reference.
 - [x] Add state bucket configuration, opt-in registry and service account resources, a read-only inventory script and validation CI without cloud credentials.
-- [ ] Inventory existing Google Cloud resources and define reusable modules for Cloud Run, Firestore and indexes, Artifact Registry, IAM, service accounts, Workload Identity Federation, Secret Manager metadata, Cloud KMS, enabled APIs and monitoring as applicable.
-- [ ] Bootstrap a secured, versioned Google Cloud Storage remote state backend with restricted access and locking; keep secret payloads out of configuration and state.
+- [x] Add opt-in API and individual IAM member configuration. Cross-check the initial service, registry and identity candidates against live metadata.
+- [x] Create and verify the protected state bucket in the separate bootstrap root.
+- [x] Initialize the production GCS backend and import the three Artifact Registry repositories with a verified no-change plan.
+- [ ] Complete the effective access audit, establish independent bootstrap recovery and test lock contention.
+- [ ] Complete the inventory and assess module coverage for Cloud Run, Firestore and indexes, federation, Secret Manager metadata, Cloud KMS and monitoring.
 - [ ] Import existing resources incrementally; require reviewed plans with no unintended changes before applying. Protect Firestore and other critical resources from accidental deletion.
 - [ ] Extend GitHub Actions with security scanning, live plans and manually approved apply using keyless federation and a dedicated least-privilege infrastructure identity.
 - [ ] Separate Cloud Run application image releases from infrastructure configuration ownership to prevent unintended rollbacks.
