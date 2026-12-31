@@ -15,6 +15,7 @@ Janus and Praxis dependency declarations reviewed 2026-12-30; Nyx inventory reta
 | Backend testing and images | go test -race, go vet, gofmt, Firestore emulator (Janus); static Go binaries in non-root distroless containers |
 | Protocols | HTTPS, REST/JSON, MCP streamable HTTP, OAuth 2, JWT, OIDC |
 | Infrastructure | Google Cloud Run, Artifact Registry, Firestore, KMS, Secret Manager, Scheduler, IAM |
+| [Olympus](../infrastructure/olympus.md) | Terraform 1.12.2 in CI, Google provider 7.30.0, mocked Terraform tests, Python plan checks and Bash inventory script (reviewed 2026-12-31) |
 | Delivery | Git, GitHub Actions, Docker, Google Cloud CLI, Workload Identity Federation |
 | Documentation | Markdown, Mermaid, GitHub, Atlas |
 

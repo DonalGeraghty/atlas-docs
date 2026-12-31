@@ -4,6 +4,8 @@ Janus and Praxis workflow details reviewed 2026-12-30; Nyx retained from earlier
 
 For the GitHub-side workflow and the step-by-step OIDC/WIF exchange, see [GitHub Actions delivery guide](../deployments/github-actions.md).
 
+Application repositories still control Cloud Run releases. See [Olympus](olympus.md) for Terraform coverage and the conditions for transferring ownership of runtime settings.
+
 ## Image delivery
 
 | Repository | Artifact Registry repository / image | Cloud Run service |

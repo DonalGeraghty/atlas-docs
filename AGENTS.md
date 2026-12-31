@@ -5,6 +5,7 @@ Atlas is the public, cross-project technical reference. It is documentation only
 - Start with README.md and architecture/system.md. Read only the pages relevant to the task, then verify the affected application source and tests.
 - Treat code, workflow definitions and contracts as evidence of implemented behavior, not proof of a successful production deployment. Record owner-reported cloud settings separately from independently verified results.
 - The application repositories own implementation and local development entry points. Atlas owns architecture, integration boundaries, operational procedures and decision history.
+- Keep Atlas current alongside significant changes in Nyx, Janus, Praxis and Olympus. Update the affected reference pages and roadmap in the same work cycle. For infrastructure adoption, record which resources Terraform manages only when verified, and link to the Olympus runbook for implementation steps.
 - Keep one canonical explanation per subject; link to it instead of copying it across pages.
 - When a change crosses a service boundary, update its relevant architecture or integration page and add a dated event if operationally significant. Create an ADR only for a material architectural decision.
 - Record source links and a review date. Prefer immutable commit links for historical evidence, main links for navigation. Do not invent current resource state, tests, permissions, deployment results or future features.
