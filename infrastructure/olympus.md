@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-31 against [Olympus 2c23047](https://github.com/DonalGeraghty/olympus-infra/tree/2c2304798d6b0249195ebbb19d43c5f7621f6388) and selected live Google Cloud metadata.
 
-Olympus owns the Terraform configuration and infrastructure tests for Nyx, Janus and Praxis. **The production GCS backend tracks three Artifact Registry repositories and five user-managed service accounts.** The committed defaults select no resources. Use the complete private configuration for the existing state.
+Olympus owns the Terraform configuration and infrastructure tests for Nyx, Janus and Praxis. **The production GCS backend tracks 20 resources** across three Artifact Registry repositories, five user-managed service accounts and 12 API enablement records. The committed defaults select no resources. Use the complete private configuration for the existing state.
 
 ## What the repository covers
 
@@ -25,7 +25,9 @@ The approved imports added the Nyx, Janus and Praxis Docker repositories one at 
 
 After an encrypted state backup, the [merged foundation module](https://github.com/DonalGeraghty/olympus-infra/blob/61c666f7ab5bfc3ad927cf20c90d8405bfa614e5/modules/foundation/main.tf) tracked the five named user-managed [service accounts](service-accounts.md). Each import passed a separate baseline. A repeat plan confirmed all eight resources with zero changes or recorded drift. The default compute identity, IAM grants and account keys were outside this batch.
 
-Service Usage reported 12 of the 13 [candidate APIs](https://github.com/DonalGeraghty/olympus-infra/blob/61c666f7ab5bfc3ad927cf20c90d8405bfa614e5/inventory/atlas.json) enabled. Exclude the remaining candidate from adoption pending review. No API was imported, enabled or disabled.
+Service Usage reported 12 of the 13 [candidate APIs](https://github.com/DonalGeraghty/olympus-infra/blob/61c666f7ab5bfc3ad927cf20c90d8405bfa614e5/inventory/atlas.json) enabled. After an encrypted state backup, the [access module](https://github.com/DonalGeraghty/olympus-infra/blob/61c666f7ab5bfc3ad927cf20c90d8405bfa614e5/modules/access/main.tf) adopted those 12 enablement records individually. The remaining candidate stayed outside Terraform. Each import passed a baseline check. A repeat plan confirmed all 20 expected resources with no changes or recorded drift, and a separate Service Usage query confirmed all 12 APIs remained enabled.
+
+API adoption covers whether a service is enabled in the project. It does not transfer ownership of the underlying databases, workloads, secrets or IAM grants. No apply ran during this batch.
 
 ## Ownership during adoption
 
