@@ -1,6 +1,6 @@
 # Roadmap
 
-A small, evidence-driven backlog. Items below are proposed or unverified, not shipped features.
+Checked items record completed work at the scope stated. Open items track proposals and remaining verification.
 
 ## Verify the current platform
 
@@ -21,15 +21,16 @@ A small, evidence-driven backlog. Items below are proposed or unverified, not sh
 
 ## Planned portfolio and platform engineering work
 
-Status: planned, not implemented. Build infrastructure and SDET skills using Nyx, Janus and Praxis without unnecessarily complicating production.
+Terraform adoption has started in [Olympus](infrastructure/olympus.md). Kubernetes remains a proposed experiment.
 
 ### Phase 1 — Terraform
 
-- [ ] Evaluate a dedicated infrastructure repository (proposed name: Olympus); Atlas remains the documentation hub.
+- [x] Establish Olympus as the dedicated infrastructure repository and keep Atlas as the cross-project reference.
+- [x] Add state bucket configuration, opt-in registry and service account resources, a read-only inventory script and validation CI without cloud credentials.
 - [ ] Inventory existing Google Cloud resources and define reusable modules for Cloud Run, Firestore and indexes, Artifact Registry, IAM, service accounts, Workload Identity Federation, Secret Manager metadata, Cloud KMS, enabled APIs and monitoring as applicable.
 - [ ] Bootstrap a secured, versioned Google Cloud Storage remote state backend with restricted access and locking; keep secret payloads out of configuration and state.
 - [ ] Import existing resources incrementally; require reviewed plans with no unintended changes before applying. Protect Firestore and other critical resources from accidental deletion.
-- [ ] Add GitHub Actions for validation, security scanning, plan and manually approved apply using keyless federation and a dedicated least-privilege infrastructure identity.
+- [ ] Extend GitHub Actions with security scanning, live plans and manually approved apply using keyless federation and a dedicated least-privilege infrastructure identity.
 - [ ] Separate Cloud Run application image releases from infrastructure configuration ownership to prevent unintended rollbacks.
 - [ ] Add infrastructure regression tests and document drift detection, rollback, recovery and costs.
 

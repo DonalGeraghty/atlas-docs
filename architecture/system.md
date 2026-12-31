@@ -27,6 +27,7 @@ Nyx is a static React application, served by nginx. Its browser-side code sends 
 | Janus | Account identity, validation, storage, totals, provider calls | Authoritative finance workbook, MCP OAuth |
 | Praxis | MCP tools and external client authorization | Normal account sessions, data storage, mutation |
 | Auth0 | External OAuth identity and signed access tokens | Janus account data |
+| [Olympus](../infrastructure/olympus.md) | Terraform configuration and infrastructure tests | Application releases, Cloud Run runtime settings or secret payloads |
 | Atlas | Cross-project documentation | Application runtime or deployment |
 
 ## Data flows

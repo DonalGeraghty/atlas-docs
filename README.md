@@ -2,7 +2,7 @@
 
 **The technical map of my personal technology ecosystem.**
 
-Atlas is the central documentation hub for the applications, architecture, infrastructure, integrations and engineering decisions behind Nyx, Janus, Praxis and future projects. Application repositories own their implementation; Atlas explains how the pieces fit together.
+Atlas documents how Nyx, Janus, Praxis and Olympus fit together. It tracks architecture, infrastructure, integrations, operations and engineering decisions across the ecosystem. Each project maintains its own implementation and local setup instructions.
 
 ## System landscape
 
@@ -11,6 +11,7 @@ Atlas is the central documentation hub for the applications, architecture, infra
 | Nyx | Unified personal management interface for nutrition, habits and finance | [nyx-ui](https://github.com/DonalGeraghty/nyx-ui) |
 | Janus | Shared backend, authentication, business logic and data access | [janus-api](https://github.com/DonalGeraghty/janus-api) |
 | Praxis | Read-only Model Context Protocol gateway for external AI clients | [praxis-mcp](https://github.com/DonalGeraghty/praxis-mcp) |
+| Olympus | [Infrastructure as code and adoption status](infrastructure/olympus.md) | [olympus-infra](https://github.com/DonalGeraghty/olympus-infra) |
 | Atlas | Cross-project architecture and engineering documentation | [atlas-docs](https://github.com/DonalGeraghty/atlas-docs) |
 
 ## Architecture
@@ -49,6 +50,7 @@ Nyx is the user-facing interface. Janus owns application data and enforces accou
 | AI | OpenAI, Anthropic and Mistral provider integrations |
 | Identity | Application bearer sessions, Auth0 OAuth, JWT validation |
 | Cloud | Google Cloud Run, Artifact Registry, Secret Manager, Cloud KMS, IAM |
+| Infrastructure as code | Terraform, Google provider, mocked infrastructure tests |
 | Delivery | GitHub Actions, Docker, Workload Identity Federation |
 | Testing | Vitest, ESLint, Go tests (race detector), Firestore emulator and CI |
 
@@ -78,6 +80,7 @@ A December 2026 migration introduced keyless deployments for Nyx, Janus and Prax
 
 | Section | Reference |
 | --- | --- |
+| Olympus | [Terraform scope, ownership and adoption evidence](infrastructure/olympus.md) |
 | Architecture | [System architecture](architecture/system.md) · [Data ownership and storage](architecture/data.md) |
 | Applications | [Nyx](applications/nyx.md) · [Janus](applications/janus.md) · [Praxis](applications/praxis.md) |
 | Google Cloud | [Service catalogue and architecture](infrastructure/google-cloud.md) · [Service accounts and IAM](infrastructure/service-accounts.md) · [Firestore](infrastructure/firestore.md) · [Cloud deployment](infrastructure/cloud-deployment.md) · [Cloud operations and costs](infrastructure/cloud-operations.md) |
@@ -107,4 +110,4 @@ Atlas is a living technical reference, not a deployment target. This public over
 - [Janus documentation](https://github.com/DonalGeraghty/janus-api/blob/main/README.md)
 - [Praxis documentation](https://github.com/DonalGeraghty/praxis-mcp/blob/main/README.md)
 
-Last reviewed: 2026-12-30 (Janus and Praxis; Nyx-specific implementation not re-audited).
+Olympus scope reviewed 2026-12-31. Janus and Praxis reviewed 2026-12-30. Nyx-specific implementation was not re-audited.
