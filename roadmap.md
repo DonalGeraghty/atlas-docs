@@ -33,7 +33,7 @@ Terraform adoption has started in [Olympus](infrastructure/olympus.md). Kubernet
 - [x] Initialize the production GCS backend and import the three Artifact Registry repositories with a verified no-change plan.
 - [x] Import five user-managed service accounts and verify the [eight-resource baseline](infrastructure/olympus.md#verification-on-2026-12-31).
 - [x] Import the 12 confirmed API enablement records and verify the [20-resource baseline](infrastructure/olympus.md#verification-on-2026-12-31). Leave the disabled candidate outside Terraform.
-- [ ] Verify direct, unconditional IAM grants and obtain separate approval before importing any members.
+- [x] Import 14 approved [direct IAM grants](infrastructure/olympus.md#direct-iam-grants) and verify the 34-resource production baseline.
 - [ ] Complete the effective access audit, establish independent bootstrap recovery and test lock contention.
 - [ ] Complete the inventory and assess module coverage for Cloud Run, Firestore and indexes, federation, Secret Manager metadata, Cloud KMS and monitoring.
 - [ ] Import existing resources incrementally; require reviewed plans with no unintended changes before applying. Protect Firestore and other critical resources from accidental deletion.

@@ -2,6 +2,8 @@
 
 Reviewed 2026-12-11. Six accounts remained in the owner's console inventory, with no user-managed keys shown. The following is the intended and previously reported access design, not an independently retrieved effective IAM policy.
 
+On 2026-12-31, the [Olympus IAM adoption check](olympus.md#direct-iam-grants) verified selected direct grants against live policies. The table also includes earlier reports and intended restrictions that still need separate verification.
+
 | Account | Used by | Roles / scope to verify |
 | --- | --- | --- |
 | github-deployer | GitHub Actions for Nyx, Janus, Praxis | Workload Identity User binding on deployer for approved repository principals; Artifact Registry Writer on each image repository; Cloud Run Admin on Nyx/Janus and Developer on Praxis service; Service Account User on approved runtime identities |
