@@ -37,7 +37,9 @@ Terraform adoption has started in [Olympus](infrastructure/olympus.md). Kubernet
 - [ ] Complete the effective access audit, establish independent bootstrap recovery and test lock contention.
 - [ ] Complete the inventory and assess module coverage for Cloud Run, Firestore and indexes, federation, Secret Manager metadata, Cloud KMS and monitoring.
 - [ ] Import existing resources incrementally; require reviewed plans with no unintended changes before applying. Protect Firestore and other critical resources from accidental deletion.
-- [ ] Extend GitHub Actions with security scanning, live plans and manually approved apply using keyless federation and a dedicated least-privilege infrastructure identity.
+- [x] Configure the dedicated [read-only planner](infrastructure/olympus.md#manual-production-plan) and verify the local production check.
+- [ ] Verify a manual production plan from GitHub Actions on main, including federation and the full expected resource set.
+- [ ] Assess branch protections and security scanning. Design separate approval and deployment permissions before adding any apply workflow.
 - [ ] Separate Cloud Run application image releases from infrastructure configuration ownership to prevent unintended rollbacks.
 - [ ] Add infrastructure regression tests and document drift detection, rollback, recovery and costs.
 
