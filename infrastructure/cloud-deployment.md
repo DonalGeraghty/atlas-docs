@@ -40,7 +40,7 @@ Janus and Praxis build before cloud authentication; Nyx authenticates before ima
 | --- | --- | --- |
 | All application Actions variables | GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_SERVICE_ACCOUNT | Federation and deployment identity |
 | Nyx build variable | VITE_JANUS_API_URL | Public API origin, optional override |
-| Janus Actions secrets | JWT_SECRET_KEY | Sign account sessions |
+| Janus Secret Manager reference | JWT_SECRET_KEY | Sign account sessions |
 | Janus Actions secrets | VAPID_PRIVATE_KEY, VAPID_PUBLIC_KEY, VAPID_SUBJECT, PUSH_CRON_SECRET | Web Push and scheduler configuration |
 | Janus runtime | JANUS_ENV, OPENAI_MODEL, MISTRAL_MODEL, ANTHROPIC_MODEL | Environment/model defaults (FLASK_ENV remains a legacy fallback in code) |
 | Janus runtime | FINANCE_SHEETS_SERVICE_ACCOUNT, AI_KMS_KEY_NAME | Reader and encryption resource references |
@@ -49,7 +49,9 @@ Janus and Praxis build before cloud authentication; Nyx authenticates before ima
 | Praxis Secret Manager reference | JANUS_NUTRITION_TOKEN | Active upstream credential |
 | Praxis Secret Manager reference | PRAXIS_ACCESS_TOKEN | Historical private bearer-mode credential; unused by OAuth gate |
 
-The two Praxis secrets were provisioned during initial setup; verify current attachments and remove unused credential only after confirming no dependency. Auth0 client secret belongs to ChatGPT OAuth client configuration, not Praxis. Janus's deployment supplies JWT_SECRET_KEY from Actions when set, otherwise preserves an existing Cloud Run value or Secret Manager reference. For an existing service with no key it bootstraps a random 256-bit signing key once; a new service requires an explicitly supplied key. Optional VAPID/push values only update when supplied. Broader migration to runtime Secret Manager remains a possible improvement; live references are unverified.
+The two Praxis secrets were provisioned during initial setup; verify current attachments and remove unused credential only after confirming no dependency. Auth0 client secret belongs to ChatGPT OAuth client configuration, not Praxis.
+
+On 2027-01-01, Janus switched its signing key to a pinned Secret Manager version. The owner confirmed the version contained the existing key. Cloud Run reported the new revision ready and `/health` returned HTTP 200. Session continuity still needs a user check. Web Push and scheduler settings were outside this change. The current Janus workflow preserves the reference when no signing key is supplied through Actions. The [image-only workflow](https://github.com/DonalGeraghty/janus-api/pull/61) remains a draft.
 
 ## Deployment and rollback
 
