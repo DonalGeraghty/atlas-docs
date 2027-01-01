@@ -45,7 +45,7 @@ Terraform adoption has started in [Olympus](infrastructure/olympus.md). Kubernet
 - [ ] Assess branch protections and required checks. Design separate approval and deployment permissions before adding any apply workflow.
 - [x] Adopt [Praxis runtime settings](infrastructure/olympus.md#praxis-cloud-run-adoption) while keeping image releases in the application repo.
 - [x] Verify the Nyx image-only release and isolated runtime import.
-- [ ] Adopt Nyx runtime settings in production after approval.
+- [x] Adopt [Nyx runtime settings in production](infrastructure/olympus.md#nyx-cloud-run-adoption) and verify the 36-resource baseline.
 - [ ] Agree on Janus runtime settings ownership and secret references before importing Janus.
 - [ ] Add infrastructure regression tests and document drift detection, rollback, recovery and costs.
 
