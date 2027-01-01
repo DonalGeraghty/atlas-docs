@@ -1,6 +1,6 @@
 # External AI / MCP integration
 
-Reviewed 2026-12-30. The owner previously reported successful ChatGPT nutrition retrieval. The current Go server preserves three read-only tools; finance and habits are not exposed. The [release evidence](../deployments/ci-cd.md#reviewed-release-evidence) records the successful deployment run, not a fresh connector test.
+Reviewed 2026-12-30. The owner previously reported successful ChatGPT nutrition retrieval. The current Go server exposes three read-only nutrition tools. The [release evidence](../infrastructure/cloud-deployment.md#reviewed-release-evidence) covers the deployment. Current connector checks remain on the [roadmap](../roadmap.md).
 
 ```mermaid
 sequenceDiagram

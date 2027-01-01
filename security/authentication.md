@@ -1,6 +1,6 @@
 # Authentication and credential boundaries
 
-Reviewed 2026-12-30.
+Runtime signing-key reference reviewed 2027-01-01. Application credential boundaries were reviewed 2026-12-30.
 
 | Credential | Used by | Boundary |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Never broaden this single-owner gateway to other people without redesigning per-
 
 ## Secret handling
 
-Keep actual credentials outside Git. Praxis reads the upstream token through Secret Manager. The Auth0 client secret is configured in the OAuth client, not Praxis. Janus stores provider keys encrypted by KMS. The Go deployment preserves existing JWT configuration when no Actions secret is supplied, bootstraps a random signing key for an existing service missing one, and updates optional Web Push settings only when supplied; see [runtime configuration](../infrastructure/cloud-deployment.md). Production fails startup without a JWT signing key. Do not claim all secrets have been migrated to Secret Manager; moving Janus runtime secrets there is a possible future improvement.
+Praxis receives the upstream token through Secret Manager. The OAuth client holds the Auth0 client secret. Janus stores provider keys encrypted by KMS and requires a signing key at production startup. The running service uses a pinned Secret Manager version for that key. See [runtime configuration](../infrastructure/cloud-deployment.md).
 
 Use placeholder values in examples. Avoid putting tokens in URLs, screenshots, logs or chat. For rotation: issue a replacement upstream credential, update Secret Manager, deploy a revision that picks it up and verify access; the old token is revoked immediately, so plan for brief interruption. If a credential is exposed, revoke it rather than merely removing the file from Git.
 
