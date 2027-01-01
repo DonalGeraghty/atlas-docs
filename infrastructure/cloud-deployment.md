@@ -4,7 +4,7 @@ Janus and Praxis workflow details reviewed 2026-12-30; Nyx retained from earlier
 
 For the GitHub-side workflow and the step-by-step OIDC/WIF exchange, see [GitHub Actions delivery guide](../deployments/github-actions.md).
 
-Application repositories still control Cloud Run releases. See [Olympus](olympus.md) for Terraform coverage and the conditions for transferring ownership of runtime settings.
+Application repositories control Cloud Run releases. Olympus manages [Praxis runtime settings](olympus.md#praxis-cloud-run-adoption). Nyx and Janus still set runtime configuration during deployment.
 
 ## Image delivery
 

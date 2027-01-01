@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-31 against [Olympus 61c666f](https://github.com/DonalGeraghty/olympus-infra/tree/61c666f7ab5bfc3ad927cf20c90d8405bfa614e5) and selected live Google Cloud metadata.
 
-Olympus owns the Terraform configuration and infrastructure tests for Nyx, Janus and Praxis. **The production GCS backend tracks 34 resources** across three Artifact Registry repositories, five user-managed service accounts, 12 API enablement records and 14 individual IAM grants. The committed defaults select no resources. Use the complete private configuration for the existing state.
+Olympus owns the Terraform configuration and infrastructure tests for Nyx, Janus and Praxis. **The production GCS backend tracks 35 resources** across three Artifact Registry repositories, five user-managed service accounts, 12 API enablement records, 14 individual IAM grants and the Praxis Cloud Run service. The committed defaults select no resources. Use the complete private configuration for the existing state.
 
 ## What the repository covers
 
@@ -60,6 +60,12 @@ On 2027-01-01, a separate versioned EU bucket was created for the production inp
 From a clean checkout, sign in with an authorized project owner identity and identify the Olympus recovery bucket in Cloud Storage. Download the latest copies under `olympus/` to a private directory outside the checkout. Use the downloaded backend and production variables with the [Olympus adoption guide](https://github.com/DonalGeraghty/olympus-infra/blob/main/docs/adoption.md). Keep the bootstrap state for an approved bootstrap recovery operation. Refresh the recovery copies after approved changes to the saved inputs or bootstrap state.
 
 The four downloaded objects matched their local originals by SHA-256. A fresh checkout used the cloud copy of the input configuration and the existing production state to verify all 34 resources with no changes or drift. A full rebuild and application data restore remain untested.
+
+## Praxis Cloud Run adoption
+
+On 2027-01-01, the [Praxis definition](https://github.com/DonalGeraghty/olympus-infra/blob/05cb53b59ac1231f2df3c86ea72d3f1382938d8e/environments/production/praxis.tf) was imported into production state after a verified encrypted backup. Terraform tracks runtime identity, scaling, container settings, startup probe and Secret Manager references. The Praxis release workflow controls the running image. Terraform preserves release and build metadata on the existing service.
+
+The local plan and the [manual GitHub run](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53155884699) verified all 35 resources with no changes or drift. The planner gained read access to Cloud Run service metadata. Its encrypted inputs and the private recovery copy were refreshed. No apply ran and no service or secret payload changed.
 
 ## Ownership during adoption
 

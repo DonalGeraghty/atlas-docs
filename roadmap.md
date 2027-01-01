@@ -43,7 +43,8 @@ Terraform adoption has started in [Olympus](infrastructure/olympus.md). Kubernet
 - [x] Verify the [Terraform security scan](infrastructure/olympus.md#scheduled-drift-checks-and-security-scanning) on a pull request.
 - [ ] Confirm the first scheduled production plan on main, including authentication and the complete resource count.
 - [ ] Assess branch protections and required checks. Design separate approval and deployment permissions before adding any apply workflow.
-- [ ] Separate Cloud Run application image releases from infrastructure configuration ownership to prevent unintended rollbacks.
+- [x] Adopt [Praxis runtime settings](infrastructure/olympus.md#praxis-cloud-run-adoption) while keeping image releases in the application repo.
+- [ ] Agree on runtime settings ownership for Nyx and Janus before any further Cloud Run imports.
 - [ ] Add infrastructure regression tests and document drift detection, rollback, recovery and costs.
 
 ### Phase 2 — Kubernetes
