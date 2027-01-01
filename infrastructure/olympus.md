@@ -49,7 +49,7 @@ Follow the [operator guide](https://github.com/DonalGeraghty/olympus-infra/blob/
 
 On 2026-12-31, the planner's federation condition was extended to accept scheduled runs as well as manual dispatch. The existing owner, repository, branch, environment and workflow restrictions remain in force. No new resource permissions were granted. A [manual run after the change](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53003039350) verified all 34 resources without drift.
 
-[Olympus PR 4](https://github.com/DonalGeraghty/olympus-infra/pull/4) schedules the same read-only check for 07:17 UTC daily on main. The first scheduled run remains unverified. Confirm that the job ran and reported the expected resource count. A missing or skipped run gives no assurance. See the [operator guide](https://github.com/DonalGeraghty/olympus-infra/blob/23540d79154707ea0d635eaa6c164ee8ab60d5c3/docs/production-plan.md) for scheduling and failure handling.
+[Olympus PR 4](https://github.com/DonalGeraghty/olympus-infra/pull/4) requests the read-only check at 07:17 UTC daily on main. GitHub ran the [first scheduled check](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53161562558) on 2027-01-01 at 15:51 UTC. It verified the then-current 35-resource baseline. A successful manual run provides separate evidence for the newer baseline. See the [operator guide](https://github.com/DonalGeraghty/olympus-infra/blob/main/docs/production-plan.md) for scheduling and failure handling.
 
 The [Terraform security job](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53003205713/job/164114320725) passed on the PR. It uses synthetic inputs and fails on high or critical Trivy findings without cloud credentials. Local testing caught an excessive project role through the access module but missed a standalone public bucket grant when the target bucket definition was absent. Continue checking live IAM policies separately.
 
@@ -78,6 +78,12 @@ On 2027-01-01, an approved refresh-only plan recorded an Artifact Registry times
 After the signing key moved to a pinned Secret Manager reference and the image-only release passed, the [Janus definition](https://github.com/DonalGeraghty/olympus-infra/blob/d3672d3969a5965518009f818be258bd2f09c390/environments/production/janus.tf) passed an isolated import plan. The owner confirmed the two optional credential entries were empty.
 
 The production import followed an encrypted state backup and an approved refresh-only update to an Artifact Registry timestamp. Local and [GitHub plans](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53188795976) verified all 37 resources with no changes or drift. The encrypted planner inputs and private recovery copy were refreshed. No live service settings, permissions or secret payloads changed.
+
+## Where to change runtime settings
+
+Since 2027-01-01, Olympus's [per-service Terraform files](https://github.com/DonalGeraghty/olympus-infra/tree/bb984162ad3ceb417083e2c39b0230ad05a5c66c/environments/production) hold CPU, memory, ports, scaling, request limits and probes for all three apps. They also hold the Janus model defaults and the Praxis authorization mode. Private production inputs still select the services and provide production identifiers, image references and private settings or secret references.
+
+The local, GitHub and recovery inputs were updated to remove the duplicated settings. The previous recovery object version remains available. The [GitHub plan using the smaller input](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53191406135) verified all 37 resources with no changes or drift.
 
 ## Ownership during adoption
 
