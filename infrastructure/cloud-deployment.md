@@ -4,7 +4,7 @@ Janus and Praxis workflow details reviewed 2026-12-30. Nyx image-only release ve
 
 For the GitHub-side workflow and the step-by-step OIDC/WIF exchange, see [GitHub Actions delivery guide](../deployments/github-actions.md).
 
-Application repositories control Cloud Run releases. Nyx and Praxis update their existing service images. Olympus manages [Nyx runtime settings](olympus.md#nyx-cloud-run-adoption) and [Praxis runtime settings](olympus.md#praxis-cloud-run-adoption). Janus still sets runtime configuration during deployment.
+Application repositories update their existing Cloud Run service images. Olympus manages [Nyx runtime settings](olympus.md#nyx-cloud-run-adoption) and [Praxis runtime settings](olympus.md#praxis-cloud-run-adoption). Janus runtime settings remain in Cloud Run pending Terraform adoption.
 
 ## Image delivery
 
@@ -51,7 +51,7 @@ Janus and Praxis build before cloud authentication; Nyx authenticates before ima
 
 The two Praxis secrets were provisioned during initial setup; verify current attachments and remove unused credential only after confirming no dependency. Auth0 client secret belongs to ChatGPT OAuth client configuration, not Praxis.
 
-On 2027-01-01, Janus switched its signing key to a pinned Secret Manager version. The owner confirmed the version contained the existing key. Cloud Run reported the new revision ready and `/health` returned HTTP 200. Session continuity still needs a user check. Web Push and scheduler settings were outside this change. The current Janus workflow preserves the reference when no signing key is supplied through Actions. The [image-only workflow](https://github.com/DonalGeraghty/janus-api/pull/61) remains a draft.
+On 2027-01-01, Janus switched its signing key to a pinned Secret Manager version. The owner confirmed the version contained the existing key and reported successful authenticated actions in Nyx after the change. Web Push and scheduler settings were outside this change. The [first image-only release](https://github.com/DonalGeraghty/janus-api/actions/runs/53186809886) passed `/health`. A separate live check confirmed the expected image and the preserved signing-key reference.
 
 ## Deployment and rollback
 

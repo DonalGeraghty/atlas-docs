@@ -46,7 +46,8 @@ Terraform adoption has started in [Olympus](infrastructure/olympus.md). Kubernet
 - [x] Adopt [Praxis runtime settings](infrastructure/olympus.md#praxis-cloud-run-adoption) while keeping image releases in the application repo.
 - [x] Verify the Nyx image-only release and isolated runtime import.
 - [x] Adopt [Nyx runtime settings in production](infrastructure/olympus.md#nyx-cloud-run-adoption) and verify the 36-resource baseline.
-- [ ] Agree on Janus runtime settings ownership and secret references before importing Janus.
+- [x] Verify the Janus signing-key reference and image-only release.
+- [ ] Confirm the remaining Janus credential entries are empty or use references, then test an isolated import.
 - [ ] Add infrastructure regression tests and document drift detection, rollback, recovery and costs.
 
 ### Phase 2 — Kubernetes

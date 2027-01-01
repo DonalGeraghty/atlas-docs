@@ -77,7 +77,7 @@ On 2027-01-01, an approved refresh-only plan recorded an Artifact Registry times
 
 The [application workflows](cloud-deployment.md) retain Cloud Run image delivery. Olympus manages the runtime settings for Nyx and Praxis.
 
-Janus also sets runtime configuration during deployment. Agree on ownership of individual fields and move sensitive values to secret references before transferring its runtime settings to Terraform. Federation configuration, Firestore, KMS keys, secret objects and Scheduler remain outside the current modules.
+Janus now releases its image only and uses a Secret Manager reference for the signing key. Confirm that any other sensitive settings are empty or use references before importing the runtime settings. Federation configuration, Firestore, KMS keys, secret objects and Scheduler remain outside the current modules.
 
 Use the [Olympus adoption guide](https://github.com/DonalGeraghty/olympus-infra/blob/main/docs/adoption.md) for inventory, approval, bootstrap and import steps. Each state or cloud change requires explicit owner approval. A clean plan covers only configured resources. It cannot establish that the inventory is complete.
 
