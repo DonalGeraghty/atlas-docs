@@ -69,7 +69,9 @@ The local plan and the [manual GitHub run](https://github.com/DonalGeraghty/olym
 
 ## Ownership during adoption
 
-The [application workflows](cloud-deployment.md) retain Cloud Run delivery. Nyx and Janus also set runtime configuration during deployment. Agree on ownership of individual fields and move sensitive values to secret references before transferring runtime settings to Terraform. Federation configuration, Firestore, KMS keys, secret objects and Scheduler remain outside the current modules.
+The [application workflows](cloud-deployment.md) retain Cloud Run delivery. Nyx now updates its image only. Its [first image-only release](https://github.com/DonalGeraghty/nyx-ui/actions/runs/53180352241) passed the health check and preserved the runtime settings checked before and after release. The Nyx Terraform pilot passed in isolated local state. The production baseline still tracks 35 resources.
+
+Janus also sets runtime configuration during deployment. Agree on ownership of individual fields and move sensitive values to secret references before transferring its runtime settings to Terraform. Federation configuration, Firestore, KMS keys, secret objects and Scheduler remain outside the current modules.
 
 Use the [Olympus adoption guide](https://github.com/DonalGeraghty/olympus-infra/blob/main/docs/adoption.md) for inventory, approval, bootstrap and import steps. Each state or cloud change requires explicit owner approval. A clean plan covers only configured resources. It cannot establish that the inventory is complete.
 

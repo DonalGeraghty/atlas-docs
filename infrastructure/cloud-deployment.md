@@ -1,10 +1,10 @@
 # Cloud deployment and configuration
 
-Janus and Praxis workflow details reviewed 2026-12-30; Nyx retained from earlier review. Live runtime configuration is not independently verified.
+Janus and Praxis workflow details reviewed 2026-12-30. Nyx image-only release verified 2027-01-01.
 
 For the GitHub-side workflow and the step-by-step OIDC/WIF exchange, see [GitHub Actions delivery guide](../deployments/github-actions.md).
 
-Application repositories control Cloud Run releases. Olympus manages [Praxis runtime settings](olympus.md#praxis-cloud-run-adoption). Nyx and Janus still set runtime configuration during deployment.
+Application repositories control Cloud Run releases. Nyx and Praxis update their existing service images. Janus still sets runtime configuration during deployment. Olympus manages [Praxis runtime settings](olympus.md#praxis-cloud-run-adoption).
 
 ## Image delivery
 
@@ -39,7 +39,6 @@ Janus and Praxis build before cloud authentication; Nyx authenticates before ima
 | Location | Variable / setting | Purpose |
 | --- | --- | --- |
 | All application Actions variables | GCP_WORKLOAD_IDENTITY_PROVIDER, GCP_SERVICE_ACCOUNT | Federation and deployment identity |
-| Nyx Actions variables | CLOUD_RUN_SERVICE_ACCOUNT | Explicit frontend runtime identity |
 | Nyx build variable | VITE_JANUS_API_URL | Public API origin, optional override |
 | Janus Actions secrets | JWT_SECRET_KEY | Sign account sessions |
 | Janus Actions secrets | VAPID_PRIVATE_KEY, VAPID_PUBLIC_KEY, VAPID_SUBJECT, PUSH_CRON_SECRET | Web Push and scheduler configuration |
