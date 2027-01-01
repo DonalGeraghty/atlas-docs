@@ -1,6 +1,6 @@
 # System architecture
 
-Reviewed 2026-12-30. Janus and Praxis source behavior rechecked; Nyx retained from earlier review; live settings are owner-reported unless explicitly noted.
+Reviewed 2027-01-01 against application source and release workflows. The diagram shows system relationships. The reminder trigger is a design that still needs a live check.
 
 ```mermaid
 flowchart LR
@@ -13,7 +13,8 @@ flowchart LR
     J -->|Impersonated read-only identity| S[Google Sheets]
     J --> K[Cloud KMS]
     J --> L[AI provider APIs]
-    Q[Cloud Scheduler] -->|Reminder trigger| J
+    Q[Cloud Scheduler] -. Reminder design .-> J
+    M[Secret Manager] -. Session signing key .-> J
     M[Secret Manager] -. Upstream credential .-> P
 ```
 
@@ -37,6 +38,6 @@ Nyx is a static React application, served by nginx. Its browser-side code sends 
 3. Finance: Janus imports an approved workbook through an impersonated read-only identity, validates rows and sums the recorded ledger classifications without applying rules; entry/reconciliation assistants apply policy before logging. AI can query scoped calculated evidence.
 4. MCP: client obtains an Auth0 token, Praxis validates it, then uses its own upstream Janus token. The external client never receives the upstream credential.
 
-See [data model](data.md), [security](../security/authentication.md), [delivery](../deployments/ci-cd.md).
+See [data model](data.md), [security](../security/authentication.md), and [cloud delivery](../infrastructure/cloud-deployment.md).
 
 Sources: [Nyx](https://github.com/DonalGeraghty/nyx-ui), [Janus source](https://github.com/DonalGeraghty/janus-api/blob/a8a3cfa901239699afa9914563db7660120fef69/README.md), [Praxis source](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/README.md).

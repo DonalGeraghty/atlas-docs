@@ -49,4 +49,4 @@ Roll back to an identified known-good revision only after checking schema and co
 
 For suspected secret exposure, revoke/rotate the affected credential, update its authorized consumers and inspect sanitized audit evidence. For infrastructure retirement, inventory dependencies across resources, disable first where possible, monitor, then delete after verification.
 
-See [deployment](../deployments/ci-cd.md), [security](../security/authentication.md), [MCP](../integrations/mcp.md).
+For infrastructure state and private inputs, see [Olympus recovery](../infrastructure/olympus.md#cloud-recovery). For service rollback or credential troubleshooting, see [cloud deployment](../infrastructure/cloud-deployment.md), [security](../security/authentication.md) and [MCP](../integrations/mcp.md).

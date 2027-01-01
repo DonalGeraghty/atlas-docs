@@ -24,7 +24,7 @@ Decision: GitHub OIDC/Workload Identity Federation with main-branch restriction,
 
 Consequences: no long-lived deployment key required; explicit federation configuration and IAM dependencies; shared deployer privileges remain a cross-repository trust consideration.
 
-Evidence: [Janus PR 50](https://github.com/DonalGeraghty/janus-api/pull/50), [Praxis PR 2](https://github.com/DonalGeraghty/praxis-mcp/pull/2), [Nyx PR 29](https://github.com/DonalGeraghty/nyx-ui/pull/29), [CI/CD](../deployments/ci-cd.md).
+Evidence: [Janus PR 50](https://github.com/DonalGeraghty/janus-api/pull/50), [Praxis PR 2](https://github.com/DonalGeraghty/praxis-mcp/pull/2), [Nyx PR 29](https://github.com/DonalGeraghty/nyx-ui/pull/29), [GitHub federation](../deployments/github-actions.md).
 
 ## ADR-003 — Independent OAuth and upstream nutrition credentials
 
@@ -85,4 +85,4 @@ Decision: deliver Janus and Praxis as separately deployed Go binaries in non-roo
 
 Consequences: Go manifests, tests and CLI replace Python setup. Migration parity tests and contract fixtures protect compatibility. Validate production behavior and measure any performance improvement rather than assuming it.
 
-Evidence: [Janus source](https://github.com/DonalGeraghty/janus-api/blob/a8a3cfa901239699afa9914563db7660120fef69/README.md), [Praxis source](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/README.md), [release evidence](../deployments/ci-cd.md#reviewed-release-evidence).
+Evidence: [Janus source](https://github.com/DonalGeraghty/janus-api/blob/a8a3cfa901239699afa9914563db7660120fef69/README.md), [Praxis source](https://github.com/DonalGeraghty/praxis-mcp/blob/a48007ca73dcda3ced54705ba12a68bdae5ab7ed/README.md), [December release history](../events/2026-12.md).

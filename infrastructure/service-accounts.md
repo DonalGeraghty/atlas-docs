@@ -2,16 +2,17 @@
 
 Reviewed 2026-12-11. Six accounts remained in the owner's console inventory, with no user-managed keys shown. The following is the intended and previously reported access design, not an independently retrieved effective IAM policy.
 
-On 2026-12-31, the [Olympus IAM adoption check](olympus.md#direct-iam-grants) verified selected direct grants against live policies. The table also includes earlier reports and intended restrictions that still need separate verification.
+On 2026-12-31, the [Olympus IAM adoption check](../events/2026-12.md#2026-12-31--olympus-bootstrap) verified selected direct grants against live policies. The table also includes earlier reports and intended restrictions that still need separate verification.
 
 | Account | Used by | Roles / scope to verify |
 | --- | --- | --- |
 | github-deployer | GitHub Actions for Nyx, Janus, Praxis | Workload Identity User binding on deployer for approved repository principals; Artifact Registry Writer on each image repository; Cloud Run Admin on Nyx/Janus and Developer on Praxis service; Service Account User on approved runtime identities |
-| janus-api | Janus Cloud Run | Datastore User for Firestore; previously reported Viewer grant (review necessity); CryptoKey Encrypter/Decrypter on existing KMS key; Token Creator on Sheets reader |
+| janus-api | Janus Cloud Run | Datastore User for Firestore; previously reported Viewer grant (review necessity); CryptoKey Encrypter/Decrypter on existing KMS key; Token Creator on Sheets reader; scoped Secret Accessor for the signing key |
 | minerva-sheets-reader | Janus impersonation | No broad project role required; Viewer sharing on approved workbook; caller obtains spreadsheets.readonly scoped access token |
 | nyx-ui-runtime | Nyx Cloud Run | No project-wide data role required for static frontend |
 | praxis-mcp-runtime | Praxis Cloud Run | Secret Manager Secret Accessor on required individual secrets only; no Firestore or KMS access needed |
 | Default compute service account | Default Google Cloud identity | Previously reported Editor grant; verify actual dependencies and role before reducing access |
+| Olympus planner | Production Terraform checks | Dedicated read-only access to the tracked resources and state snapshot. See [production plans](olympus.md#production-plans) |
 
 Role identifiers for audit: roles/iam.workloadIdentityUser, roles/artifactregistry.writer, roles/run.admin, roles/run.developer, roles/iam.serviceAccountUser, roles/datastore.user, roles/cloudkms.cryptoKeyEncrypterDecrypter, roles/iam.serviceAccountTokenCreator, roles/secretmanager.secretAccessor. Workbook Viewer is document sharing, not project IAM Viewer.
 

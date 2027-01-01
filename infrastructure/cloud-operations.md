@@ -19,7 +19,7 @@ Inspect Cloud Run revision status, traffic, request errors, latency, instance co
 
 ## Scheduler and asynchronous work
 
-The existing reminder design uses a separately provisioned Cloud Scheduler job (legacy name nyx-push-reminders), historically every five minutes, calling Janus's internal push endpoint using a shared cron credential. Verify actual schedule, state, target and latest execution; do not display the credential. Test authorized reminder delivery with a controlled subscription. The deployment workflow does not provision this job.
+The reminder design used a separate Cloud Scheduler job calling Janus's internal push endpoint with a shared credential. The [December inventory](../events/2026-12.md#2026-12-31--olympus-bootstrap) found no jobs in the queried region. Verify the job and configuration before testing delivery with a controlled subscription.
 
 ## Cost drivers and safeguards
 
@@ -44,6 +44,6 @@ Review actual Billing reports by service and SKU; no cost or free-tier estimate 
 - Verify current service accounts, IAM grants, Scheduler, OAuth denial and end-to-end tools after infrastructure changes.
 - Maintain a minimal recovery checklist with configuration names and resource relationships; keep credentials in secure storage outside Git.
 
-Potential next steps: budget and error alerts, retention review, backup/restore test, default compute role audit, per-repository deployer isolation, Janus runtime-secret migration.
+See the [roadmap](../roadmap.md) for outstanding verification and deferred changes.
 
 See [operations runbook](../runbooks/operations.md), [Firestore](firestore.md), [IAM](service-accounts.md), [deployment](cloud-deployment.md).
