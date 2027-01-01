@@ -41,7 +41,7 @@ Terraform adoption has started in [Olympus](infrastructure/olympus.md). Kubernet
 - [x] Configure the dedicated [read-only planner](infrastructure/olympus.md#manual-production-plan) and verify the local production check.
 - [x] Verify a [manual production plan from GitHub Actions](infrastructure/olympus.md#manual-production-plan) on main, including federation and the full expected resource set.
 - [x] Verify the [Terraform security scan](infrastructure/olympus.md#scheduled-drift-checks-and-security-scanning) on a pull request.
-- [ ] Confirm the first scheduled production plan on main, including authentication and the complete resource count.
+- [x] Confirm the first scheduled production plan on main, including authentication and the complete resource count at the time.
 - [ ] Assess branch protections and required checks. Design separate approval and deployment permissions before adding any apply workflow.
 - [x] Adopt [Praxis runtime settings](infrastructure/olympus.md#praxis-cloud-run-adoption) while keeping image releases in the application repo.
 - [x] Verify the Nyx image-only release and isolated runtime import.
