@@ -4,7 +4,7 @@ Janus and Praxis workflow details reviewed 2026-12-30. Nyx image-only release ve
 
 For the GitHub-side workflow and the step-by-step OIDC/WIF exchange, see [GitHub Actions delivery guide](../deployments/github-actions.md).
 
-Application repositories update their existing Cloud Run service images. Olympus manages [Nyx runtime settings](olympus.md#nyx-cloud-run-adoption) and [Praxis runtime settings](olympus.md#praxis-cloud-run-adoption). Janus runtime settings remain in Cloud Run pending Terraform adoption.
+Application repositories update their existing Cloud Run service images. Olympus manages runtime settings for [Nyx](olympus.md#nyx-cloud-run-adoption), [Janus](olympus.md#janus-cloud-run-adoption) and [Praxis](olympus.md#praxis-cloud-run-adoption).
 
 ## Image delivery
 

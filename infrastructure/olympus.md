@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-31 against [Olympus 61c666f](https://github.com/DonalGeraghty/olympus-infra/tree/61c666f7ab5bfc3ad927cf20c90d8405bfa614e5) and selected live Google Cloud metadata.
 
-Olympus owns the Terraform configuration and infrastructure tests for Nyx, Janus and Praxis. **The production GCS backend tracks 36 resources** across three Artifact Registry repositories, five user-managed service accounts, 12 API enablement records, 14 individual IAM grants and the Nyx and Praxis Cloud Run services. The committed defaults select no resources. Use the complete private configuration for the existing state.
+Olympus owns the Terraform configuration and infrastructure tests for Nyx, Janus and Praxis. **The production GCS backend tracks 37 resources** across three Artifact Registry repositories, five user-managed service accounts, 12 API enablement records, 14 individual IAM grants and all three Cloud Run services. The committed defaults select no resources. Use the complete private configuration for the existing state.
 
 ## What the repository covers
 
@@ -73,11 +73,17 @@ Nyx's [first image-only release](https://github.com/DonalGeraghty/nyx-ui/actions
 
 On 2027-01-01, an approved refresh-only plan recorded an Artifact Registry timestamp in state after an encrypted backup. The approved Nyx import followed. Local and [GitHub plans](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53183130576) verified 36 resources with zero changes or drift. The encrypted planner input and private recovery copy were refreshed. No live resource settings or IAM grants changed.
 
+## Janus Cloud Run adoption
+
+After the signing key moved to a pinned Secret Manager reference and the image-only release passed, the [Janus definition](https://github.com/DonalGeraghty/olympus-infra/blob/d3672d3969a5965518009f818be258bd2f09c390/environments/production/janus.tf) passed an isolated import plan. The owner confirmed the two optional credential entries were empty.
+
+The production import followed an encrypted state backup and an approved refresh-only update to an Artifact Registry timestamp. Local and [GitHub plans](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53188795976) verified all 37 resources with no changes or drift. The encrypted planner inputs and private recovery copy were refreshed. No live service settings, permissions or secret payloads changed.
+
 ## Ownership during adoption
 
-The [application workflows](cloud-deployment.md) retain Cloud Run image delivery. Olympus manages the runtime settings for Nyx and Praxis.
+The [application workflows](cloud-deployment.md) retain Cloud Run image delivery. Olympus tracks the runtime settings for Nyx, Janus and Praxis.
 
-Janus now releases its image only and uses a Secret Manager reference for the signing key. Confirm that any other sensitive settings are empty or use references before importing the runtime settings. Federation configuration, Firestore, KMS keys, secret objects and Scheduler remain outside the current modules.
+Federation configuration, Firestore, KMS keys, secret objects and Scheduler remain outside the current modules.
 
 Use the [Olympus adoption guide](https://github.com/DonalGeraghty/olympus-infra/blob/main/docs/adoption.md) for inventory, approval, bootstrap and import steps. Each state or cloud change requires explicit owner approval. A clean plan covers only configured resources. It cannot establish that the inventory is complete.
 
