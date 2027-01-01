@@ -90,7 +90,7 @@ A December 2026 migration introduced keyless deployments for Nyx, Janus and Prax
 | Integrations | [MCP and Auth0 setup](integrations/mcp.md) · [Auth0 settings explained](integrations/auth0-setup.md) · [Finance and AI](integrations/finance.md) |
 | Operations | [Troubleshooting, verification and recovery](runbooks/operations.md) |
 | Decisions | [Architecture decision records](decisions/README.md) |
-| Events | [December 2026 changes](events/2026-12.md) |
+| Events | [January 2027 changes](events/2027-01.md) · [December 2026 changes](events/2026-12.md) |
 | Planning | [Roadmap and open verification tasks](roadmap.md) |
 | AI-assisted development | [Agent instructions](AGENTS.md) |
 

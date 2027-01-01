@@ -19,7 +19,7 @@ The [candidate inventory](https://github.com/DonalGeraghty/olympus-infra/blob/ma
 
 The approved bootstrap plan created one EU bucket. Storage metadata confirmed versioning, uniform access and enforced public access prevention. A separately approved change removed the default Editor and Viewer grants from the bucket policy. A read-back confirmed only Owner grants remained on that policy. Project IAM was unchanged. Review inherited access separately. A fresh bootstrap plan returned no changes.
 
-Bootstrap state remains local with a user-encrypted backup on the same machine. Establish independent recovery before relying on it for disaster recovery.
+Bootstrap still uses local state. A [verified cloud recovery copy](#cloud-recovery) is held separately from the production state bucket.
 
 The approved imports added the Nyx, Janus and Praxis Docker repositories one at a time. The first plan proposed adding a Docker settings block. The [tested module revision](https://github.com/DonalGeraghty/olympus-infra/commit/f186127247ba460d8442d70bc7850a98c5fd5466) preserves an absent block. Each import then passed its baseline. A repeat production plan confirmed all three addresses, zero managed changes and no recorded drift. No registry changes were applied. Use this revision or a successor that includes the fix when checking the production baseline.
 
@@ -52,6 +52,14 @@ On 2026-12-31, the planner's federation condition was extended to accept schedul
 [Olympus PR 4](https://github.com/DonalGeraghty/olympus-infra/pull/4) schedules the same read-only check for 07:17 UTC daily on main. The first scheduled run remains unverified. Confirm that the job ran and reported the expected resource count. A missing or skipped run gives no assurance. See the [operator guide](https://github.com/DonalGeraghty/olympus-infra/blob/23540d79154707ea0d635eaa6c164ee8ab60d5c3/docs/production-plan.md) for scheduling and failure handling.
 
 The [Terraform security job](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53003205713/job/164114320725) passed on the PR. It uses synthetic inputs and fails on high or critical Trivy findings without cloud credentials. Local testing caught an excessive project role through the access module but missed a standalone public bucket grant when the target bucket definition was absent. Continue checking live IAM policies separately.
+
+## Cloud recovery
+
+On 2027-01-01, a separate versioned EU bucket was created for the production inputs, backend settings, bootstrap inputs and bootstrap state. Live metadata confirmed uniform access and enforced public access prevention. The bucket policy contains only project-owner grants. This check covered the direct bucket policy. The recovery bucket shares the production Google Cloud project, so this procedure covers laptop loss and loss of the production state bucket while the project remains accessible.
+
+From a clean checkout, sign in with an authorized project owner identity and identify the Olympus recovery bucket in Cloud Storage. Download the latest copies under `olympus/` to a private directory outside the checkout. Use the downloaded backend and production variables with the [Olympus adoption guide](https://github.com/DonalGeraghty/olympus-infra/blob/main/docs/adoption.md). Keep the bootstrap state for an approved bootstrap recovery operation. Refresh the recovery copies after approved changes to the saved inputs or bootstrap state.
+
+The four downloaded objects matched their local originals by SHA-256. A fresh checkout used the cloud copy of the input configuration and the existing production state to verify all 34 resources with no changes or drift. A full rebuild and application data restore remain untested.
 
 ## Ownership during adoption
 
