@@ -2,7 +2,7 @@
 
 Reviewed 2026-12-31 against [Olympus 61c666f](https://github.com/DonalGeraghty/olympus-infra/tree/61c666f7ab5bfc3ad927cf20c90d8405bfa614e5) and selected live Google Cloud metadata.
 
-Olympus owns the Terraform configuration and infrastructure tests for Nyx, Janus and Praxis. **The production GCS backend tracks 35 resources** across three Artifact Registry repositories, five user-managed service accounts, 12 API enablement records, 14 individual IAM grants and the Praxis Cloud Run service. The committed defaults select no resources. Use the complete private configuration for the existing state.
+Olympus owns the Terraform configuration and infrastructure tests for Nyx, Janus and Praxis. **The production GCS backend tracks 36 resources** across three Artifact Registry repositories, five user-managed service accounts, 12 API enablement records, 14 individual IAM grants and the Nyx and Praxis Cloud Run services. The committed defaults select no resources. Use the complete private configuration for the existing state.
 
 ## What the repository covers
 
@@ -67,9 +67,15 @@ On 2027-01-01, the [Praxis definition](https://github.com/DonalGeraghty/olympus-
 
 The local plan and the [manual GitHub run](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53155884699) verified all 35 resources with no changes or drift. The planner gained read access to Cloud Run service metadata. Its encrypted inputs and the private recovery copy were refreshed. No apply ran and no service or secret payload changed.
 
+## Nyx Cloud Run adoption
+
+Nyx's [first image-only release](https://github.com/DonalGeraghty/nyx-ui/actions/runs/53180352241) passed the health check and preserved the runtime settings checked before and after the release. The [Nyx Terraform definition](https://github.com/DonalGeraghty/olympus-infra/blob/fc321ffe2da71a6966bbb748200b9ee8a0d95c1d/environments/production/nyx.tf) tracks settings including runtime identity, scaling and both HTTP probes. The release workflow still controls the image.
+
+On 2027-01-01, an approved refresh-only plan recorded an Artifact Registry timestamp in state after an encrypted backup. The approved Nyx import followed. Local and [GitHub plans](https://github.com/DonalGeraghty/olympus-infra/actions/runs/53183130576) verified 36 resources with zero changes or drift. The encrypted planner input and private recovery copy were refreshed. No live resource settings or IAM grants changed.
+
 ## Ownership during adoption
 
-The [application workflows](cloud-deployment.md) retain Cloud Run delivery. Nyx now updates its image only. Its [first image-only release](https://github.com/DonalGeraghty/nyx-ui/actions/runs/53180352241) passed the health check and preserved the runtime settings checked before and after release. The Nyx Terraform pilot passed in isolated local state. The production baseline still tracks 35 resources.
+The [application workflows](cloud-deployment.md) retain Cloud Run image delivery. Olympus manages the runtime settings for Nyx and Praxis.
 
 Janus also sets runtime configuration during deployment. Agree on ownership of individual fields and move sensitive values to secret references before transferring its runtime settings to Terraform. Federation configuration, Firestore, KMS keys, secret objects and Scheduler remain outside the current modules.
 
