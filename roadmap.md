@@ -34,7 +34,8 @@ Terraform adoption has started in [Olympus](infrastructure/olympus.md). Kubernet
 - [x] Import five user-managed service accounts and verify the [eight-resource baseline](infrastructure/olympus.md#verification-on-2026-12-31).
 - [x] Import the 12 confirmed API enablement records and verify the [20-resource baseline](infrastructure/olympus.md#verification-on-2026-12-31). Leave the disabled candidate outside Terraform.
 - [x] Import 14 approved [direct IAM grants](infrastructure/olympus.md#direct-iam-grants) and verify the 34-resource production baseline.
-- [ ] Complete the effective access audit, establish independent bootstrap recovery and test lock contention.
+- [x] Store [cloud recovery copies](infrastructure/olympus.md#cloud-recovery) outside the production state bucket and verify the baseline from a fresh checkout.
+- [ ] Complete the effective access audit and test lock contention and full restore.
 - [ ] Complete the inventory and assess module coverage for Cloud Run, Firestore and indexes, federation, Secret Manager metadata, Cloud KMS and monitoring.
 - [ ] Import existing resources incrementally; require reviewed plans with no unintended changes before applying. Protect Firestore and other critical resources from accidental deletion.
 - [x] Configure the dedicated [read-only planner](infrastructure/olympus.md#manual-production-plan) and verify the local production check.
